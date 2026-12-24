@@ -1,16 +1,15 @@
 # Abhinav Nepal
 
-> Full-stack developer in Kathmandu, Nepal, doing SEO at One Percent Digital. Open for freelance work: websites, online stores, SEO help and AI tools.
+> Full-stack developer in Kathmandu, Nepal, doing SEO at One Percent Digital. Open for freelance work: websites, online stores and SEO help.
 
 Contact: abhinavnepal7@gmail.com, WhatsApp +977 9768535232
 
 ## Work
-- [Content gap finder](https://www.abhinavnepal.com.np/#work): compares two sites' sitemaps and lists topics only the competitor covers. Python, TF-IDF, cosine similarity.
-- Page check, same place: ten on-page SEO checks on any homepage.
-- [Home and Finishing](https://abhinav.alwaysdata.net/): hardware store with an admin panel. Python, Flask, SQLAlchemy.
-- [Winsome Lifesciences](https://facecare-site.vercel.app/): skincare brand website with on-page SEO. HTML, CSS, JavaScript.
+- [Home and Finishing](https://www.abhinavnepal.com.np/work/home-and-finishing/): online store for a hardware shop in Bhaktapur, with search, WhatsApp orders and a private admin panel. Python, Flask, SQLAlchemy, JavaScript.
+- [Winsome Lifesciences](https://www.abhinavnepal.com.np/work/winsome/): website for a skincare brand in Kathmandu, with search, filters and on-page SEO. HTML, CSS, JavaScript.
+- [Page check](https://www.abhinavnepal.com.np/#seo): ten basic SEO checks on any homepage.
 - [To-do list](https://to-do-list-iota-ashy.vercel.app/): plain JavaScript app.
-- [SEO agent experiment](https://github.com/abhinavnepal-tech/learning-llms-and-api): an LLM that picks between three SEO tools. Python, FastAPI.
+- [SEO agent](https://github.com/abhinavnepal-tech/learning-llms-and-api): made to learn how AI models use tools. Python, FastAPI.
 
 ## Experience
 - One Percent Digital, SEO intern, November 2026 to now: competitor analysis, content gap analysis, technical SEO

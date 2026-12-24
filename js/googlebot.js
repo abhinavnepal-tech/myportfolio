@@ -45,14 +45,18 @@ export function googlebotView({ onChange = () => {} } = {}) {
     human.media = on ? 'not all' : 'all'; bot.media = on ? 'all' : 'not all';
     document.querySelectorAll('.alt').forEach((n) => n.remove());
     if (on) document.querySelectorAll('main img').forEach((i) => (i.closest('picture') ?? i).after(el('span', 'alt', i.alt)));
-    asHuman.setAttribute('aria-pressed', !on); asBot.setAttribute('aria-pressed', on);
+    asHuman.hidden = !on;
     scrollTo({ top: on ? 0 : y, behavior: 'instant' });
+    (on ? asHuman : asBot).focus({ preventScroll: true });
     onChange(on);
   }
   function set(v) {
     if (v === on) return;
     on = v;
-    if (document.startViewTransition && !calm.matches) document.startViewTransition(apply); else apply();
+    if (!document.startViewTransition || calm.matches) { apply(); return; }
+    const root = document.documentElement.classList;
+    root.add('sweep');
+    document.startViewTransition(apply).finished.finally(() => root.remove('sweep'));
   }
   asHuman.addEventListener('click', () => set(false));
   asBot.addEventListener('click', () => set(true));

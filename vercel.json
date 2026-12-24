@@ -3,11 +3,7 @@
   "functions": {
     "api/audit.py": {
       "maxDuration": 60,
-      "excludeFiles": "{img,js}/**"
-    },
-    "api/gap.py": {
-      "maxDuration": 60,
-      "excludeFiles": "{img,js}/**"
+      "excludeFiles": "{img,js,fonts,work}/**"
     }
   }
 }

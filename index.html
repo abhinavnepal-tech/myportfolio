@@ -4,20 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abhinav Nepal | Full-stack developer and SEO, Kathmandu</title>
-<meta name="description" content="Abhinav Nepal is a full-stack developer in Kathmandu who builds websites, online stores and SEO tools, then gets them found on Google. See his work and say hi.">
+<meta name="description" content="Abhinav Nepal is a full-stack developer in Kathmandu who builds websites and online stores for businesses and gets them found on Google. See his work, say hi.">
 <link rel="canonical" href="https://www.abhinavnepal.com.np/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Abhinav Nepal, full-stack developer and SEO">
-<meta property="og:description" content="He builds websites, breaks them on purpose, and gets them found on Google. You can break this one.">
+<meta property="og:description" content="He builds websites and online stores for businesses, and gets them found on Google.">
 <meta property="og:url" content="https://www.abhinavnepal.com.np/">
 <meta property="og:image" content="https://www.abhinavnepal.com.np/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2a3bf5">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="alternate icon" href="img/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..800&family=Modak&display=swap">
+<link rel="preload" href="fonts/an-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css" id="human-css">
 <link rel="stylesheet" href="googlebot.css" id="bot-css" media="not all">
 <script type="importmap">
@@ -50,7 +48,7 @@
       "worksFor": { "@type": "Organization", "name": "One Percent Digital", "url": "https://op.digital/" },
       "alumniOf": { "@type": "EducationalOrganization", "name": "Global College International" },
       "address": { "@type": "PostalAddress", "addressLocality": "Kathmandu", "addressCountry": "NP" },
-      "knowsAbout": ["Search engine optimization", "Competitor analysis", "Content gap analysis", "Web development", "Python", "Flask", "FastAPI", "TF-IDF", "JavaScript", "React", "Node.js", "LLM tool calling"],
+      "knowsAbout": ["Search engine optimization", "Competitor analysis", "Content gap analysis", "Web development", "Python", "Flask", "FastAPI", "JavaScript", "React", "Node.js", "LLM tool calling"],
       "sameAs": ["https://github.com/abhinavnepal-tech", "https://www.linkedin.com/in/abhinav-nepal-0206a7366"]
     }
   ]
@@ -62,12 +60,12 @@
 <!-- Shown only in Googlebot view. Filled in by js/googlebot.js from the live page. -->
 <section id="bot" hidden aria-label="Googlebot view"></section>
 
-<header class="top">
+<header class="top on-blue">
   <a class="me" href="#top">Abhinav Nepal</a>
   <nav aria-label="Main">
     <a href="#work">Work</a>
-    <a href="#experience">Experience</a>
-    <a href="#skills">Skills</a>
+    <a href="#seo">SEO</a>
+    <a href="#about">About</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -81,170 +79,112 @@
     </picture>
     <div class="stage" id="stage"></div>
     <div class="hero-text">
-      <h1>Abhinav Nepal builds websites, breaks them on purpose, and gets them found on Google.</h1>
+      <h1>Abhinav Nepal builds websites for businesses and gets them found on Google.</h1>
       <div class="hero-side">
-        <p>Full-stack developer in Kathmandu, now doing SEO at <a href="https://op.digital/">One Percent Digital</a>. Open for freelance work.</p>
+        <p>Full-stack developer in Kathmandu, working in SEO at <a href="https://op.digital/">One Percent Digital</a>. Open for freelance work.</p>
         <div class="acts">
-          <button class="btn hot" id="break" type="button">Break me</button>
-          <a class="btn line" href="#work">See my work</a>
+          <a class="btn hot" href="#work">See my work</a>
+          <button class="btn line" id="break" type="button">Break me</button>
         </div>
-        <p class="hint" id="hint" aria-live="polite">Or click him. Go on, he can take it.</p>
+        <p class="hint" id="hint" aria-live="polite">He's made of clay. He can take it.</p>
       </div>
     </div>
   </section>
 
   <section class="work" id="work" aria-labelledby="work-h">
-    <article class="tools">
-      <h2 id="work-h">Work</h2>
-      <div class="intro">
-        <h3>See what a competitor covers and you don't</h3>
+    <h2 id="work-h">Client work</h2>
+
+    <article class="job">
+      <a class="set store" href="work/home-and-finishing/" aria-label="How I built the Home and Finishing store">
+        <picture>
+          <source media="(max-width: 700px)" srcset="img/set-store-tall.webp" width="1080" height="1240">
+          <img src="img/set-store.webp" width="2240" height="1200" alt="The Home and Finishing hardware store open on a clay laptop and phone, beside a clay hammer, screws and a tape measure">
+        </picture>
+        <span class="scr lap"><img src="img/store-home.webp" width="1200" height="1875" loading="lazy" alt="Home and Finishing homepage: Built tough, forged to last, then eight product categories"></span>
+        <span class="scr pho"><img src="img/store-phone.webp" width="480" height="1846" loading="lazy" alt="Home and Finishing catalogue on a phone, with search, filters, prices in rupees and WhatsApp order buttons"></span>
+      </a>
+      <div class="about-job">
+        <h3>A hardware store the owner can run</h3>
         <div>
-          <p>Content gap analysis is part of my SEO internship, so I turned it into a tool. Type your site and a rival's. It reads both sitemaps and lists the topics they write about and you don't.</p>
-          <p class="tech">Python, TF-IDF, cosine similarity, running on Vercel</p>
+          <p>Home and Finishing sells tools and fixings in Bhaktapur. Customers search the catalogue and order on WhatsApp. The owner adds products, prices and photos from a private admin panel, without calling a developer.</p>
+          <p class="tech">Python, Flask, SQLAlchemy, JavaScript</p>
+          <p class="go"><a href="work/home-and-finishing/">How I built the store</a> <a href="https://abhinav.alwaysdata.net/">Visit the store</a></p>
         </div>
-      </div>
-      <div class="panel">
-        <div class="tabs" role="tablist" aria-label="SEO tools">
-          <button type="button" role="tab" id="tab-gap" aria-controls="gap" aria-selected="true">Content gap</button>
-          <button type="button" role="tab" id="tab-check" aria-controls="check" aria-selected="false" tabindex="-1">Page check</button>
-        </div>
-        <div id="gap" role="tabpanel" aria-labelledby="tab-gap">
-          <form id="gap-form" class="ask two">
-            <label for="gap-mine">Your site<input id="gap-mine" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="yoursite.com" maxlength="200"></label>
-            <label for="gap-theirs">A competitor<input id="gap-theirs" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="theirsite.com" maxlength="200"></label>
-            <button type="submit">Find the gaps</button>
-          </form>
-          <div id="gap-out" class="out" aria-live="polite"></div>
-        </div>
-        <div id="check" role="tabpanel" aria-labelledby="tab-check" hidden>
-          <form id="own" class="ask">
-            <label for="own-site">A website<input id="own-site" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="yoursite.com" maxlength="200"></label>
-            <button type="submit">Check the page</button>
-          </form>
-          <ol class="log out" id="log" aria-live="polite"><li class="idle">Ten checks on any homepage: title, description, headings, alt text, structured data and more.</li></ol>
-        </div>
-      </div>
-      <ol class="how">
-        <li><b>Read.</b> Both sitemaps give the list of pages each site shows Google.</li>
-        <li><b>Compare.</b> Every page becomes a vector of weighted words. Pages pointing the same way cover the same topic.</li>
-        <li><b>Group.</b> Pages with no close match are the gaps, sorted into topics.</li>
-      </ol>
-    </article>
-
-    <article class="store">
-      <div class="say">
-        <h3>An online store for a hardware business</h3>
-        <p>Client work for Home and Finishing in Bhaktapur. I built the shop customers see and the private admin panel the owner uses to add products, prices and photos.</p>
-        <p class="tech">Python, Flask, SQLAlchemy, hosted on alwaysdata</p>
-        <p class="go"><a href="https://abhinav.alwaysdata.net/">Visit the store</a></p>
-      </div>
-      <img src="img/hardware-store.webp" width="1279" height="710" loading="lazy" alt="Home and Finishing hardware store homepage with the headline Built tough, forged to last">
-    </article>
-
-    <article class="skin">
-      <div class="say">
-        <h3>A skincare brand's whole catalogue, online</h3>
-        <p>Winsome Lifesciences makes face care in Kathmandu. I built their site: every product with its photo and what it does, a search box and filters by type, on-page SEO, and Google Search Console so the pages get indexed.</p>
-        <p class="tech">HTML, CSS, JavaScript, on-page SEO</p>
-        <!-- When winsomelifesciences.com is renewed, point this link at https://www.winsomelifesciences.com/ -->
-        <p class="go"><a href="https://facecare-site.vercel.app/">Visit Winsome</a> <a href="https://github.com/abhinavnepal-tech/facecare-site">Read the site's code</a></p>
-      </div>
-      <div class="screens">
-        <div class="desk"><img src="img/winsome-desktop.webp" width="1100" height="2578" loading="lazy" alt="Winsome Lifesciences homepage, scrolling from the headline Glow naturally with Winsome Lifesciences to the featured sunscreen, moisturizer and facewash"></div>
-        <div class="phone"><img src="img/winsome-phone.webp" width="480" height="3200" loading="lazy" alt="Winsome product list on a phone, with a search box, filters and product cards"></div>
       </div>
     </article>
 
-    <article class="small">
-      <h3>Smaller things</h3>
-      <ul>
-        <li><a href="https://to-do-list-iota-ashy.vercel.app/">To-do list</a><p>Add, tick off and filter tasks. Saves in the browser. Plain JavaScript.</p></li>
-        <li><a href="https://github.com/abhinavnepal-tech/learning-llms-and-api">SEO agent experiment</a><p>How I learned LLM tool calling: a model that picks between three SEO tools to answer a question. Python and FastAPI.</p></li>
-      </ul>
+    <article class="job">
+      <a class="set winsome" href="work/winsome/" aria-label="How I built the Winsome Lifesciences site">
+        <picture>
+          <source media="(max-width: 700px)" srcset="img/set-winsome-tall.webp" width="1080" height="1240">
+          <img src="img/set-winsome.webp" width="2240" height="1200" loading="lazy" alt="The Winsome Lifesciences skincare site open on a clay laptop and phone, beside clay tubes, a jar, lemons and a coconut">
+        </picture>
+        <span class="scr lap"><img src="img/winsome-home.webp" width="1200" height="2531" loading="lazy" alt="Winsome homepage: Glow naturally with Winsome Lifesciences, then the featured sunscreen, moisturizer and facewash"></span>
+        <span class="scr pho"><img src="img/winsome-phone.webp" width="480" height="3200" loading="lazy" alt="Winsome product list on a phone, with a search box, filters and product cards"></span>
+      </a>
+      <div class="about-job">
+        <h3>A skincare range that's easy to browse</h3>
+        <div>
+          <p>Winsome Lifesciences makes face care in Kathmandu. Every product has its photo and what's in it, with a search box and filters by type. I did the on-page SEO and set up Google Search Console, so the pages get indexed.</p>
+          <p class="tech">HTML, CSS, JavaScript, on-page SEO</p>
+          <!-- When winsomelifesciences.com is renewed, point this link at https://www.winsomelifesciences.com/ -->
+          <p class="go"><a href="work/winsome/">How I built the site</a> <a href="https://facecare-site.vercel.app/">Visit Winsome</a></p>
+        </div>
+      </div>
     </article>
+
+    <p class="small">Smaller builds: a <a href="https://to-do-list-iota-ashy.vercel.app/">to-do list</a> in plain JavaScript, and an <a href="https://github.com/abhinavnepal-tech/learning-llms-and-api">SEO agent</a> I made to learn how AI models use tools.</p>
   </section>
 
-  <section class="exp" id="experience" aria-labelledby="exp-h">
-    <h2 id="exp-h">Experience</h2>
-    <ol class="jobs" id="timeline">
-      <li class="now" data-from="2026-11">
-        <div class="bar"></div>
-        <div class="what"><h3>One Percent Digital</h3><p class="role">SEO intern, November 2026 to now</p><p>Competitor analysis, content gap analysis and other technical SEO work, at an <a href="https://op.digital/">agency</a> that gets businesses found on Google and in AI search.</p></div>
-      </li>
-      <li data-from="2026-04" data-to="2026-10">
-        <div class="bar"></div>
-        <div class="what"><h3>DeployIT</h3><p class="role">Assistant developer, April to October 2026</p><p>Built features, routing and database work on the MERN stack, and hunted down bugs.</p></div>
-      </li>
-      <li data-from="2025-07" data-to="2026-02">
-        <div class="bar"></div>
-        <div class="what"><h3>Veltrix</h3><p class="role">Intern, July 2025 to February 2026</p><p>Built and tested backend features and REST APIs with Python and Flask, and kept the responsive pages up to date.</p></div>
-      </li>
-    </ol>
-    <p class="learn">I'm self-taught. I learn from documentation, from trial and error, and from breaking my own code to see how far it can go. Before all this I did my A Levels at Global College International, 2023 to 2025.</p>
-  </section>
-
-  <section class="skills" id="skills" aria-labelledby="skills-h">
-    <div class="skills-head">
-      <h2 id="skills-h">Skills</h2>
-      <p>Each one with where I've used it. Still much more to learn.</p>
+  <section class="seo" id="seo" aria-labelledby="seo-h">
+    <div class="seo-in">
+      <div class="lead-in">
+        <h2 id="seo-h">Can Google read your site?</h2>
+        <p>SEO is my day job. At One Percent Digital I work on competitor analysis, content gap analysis and technical fixes. Type your homepage and this runs ten basic checks on it.</p>
+      </div>
+      <form id="own" class="ask">
+        <label for="own-site">Your website</label>
+        <input id="own-site" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="yoursite.com" maxlength="200">
+        <button type="submit">Check it</button>
+      </form>
+      <div class="out" id="log" aria-live="polite"></div>
+      <p class="peek">You can also <button type="button" id="as-bot">see this page the way Googlebot does</button>.</p>
     </div>
-    <div class="cols">
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-h">
+    <h2 id="about-h">About me</h2>
+    <div class="about-in">
+      <p class="learn">I'm self-taught. I learn from documentation, from trial and error, and from breaking my own code to see how far it can go. Before all this I did my A Levels at Global College International.</p>
       <div>
-        <h3>Front end</h3>
-        <dl>
-          <dt>HTML and CSS</dt><dd>Everything on this page</dd>
-          <dt>JavaScript</dt><dd>Winsome, hardware store, this page</dd>
-          <dt>React</dt><dd>DeployIT</dd>
-          <dt>Three.js</dt><dd>The clay guy up top</dd>
-        </dl>
-      </div>
-      <div>
-        <h3>Back end</h3>
-        <dl>
-          <dt>Python</dt><dd>Content gap tool, hardware store</dd>
-          <dt>Flask</dt><dd>Hardware store, Veltrix</dd>
-          <dt>FastAPI</dt><dd>SEO agent experiment</dd>
-          <dt>SQLAlchemy</dt><dd>Hardware store</dd>
-          <dt>Node, Express, MongoDB</dt><dd>DeployIT</dd>
-          <dt>REST APIs</dt><dd>Veltrix, hardware store</dd>
-        </dl>
-      </div>
-      <div>
-        <h3>SEO and AI</h3>
-        <dl>
-          <dt>Competitor analysis</dt><dd>One Percent Digital</dd>
-          <dt>Content gap analysis</dt><dd>One Percent Digital, the tool above</dd>
-          <dt>On-page SEO</dt><dd>Winsome, this page</dd>
-          <dt>Search Console</dt><dd>Winsome, this page</dd>
-          <dt>Structured data</dt><dd>This page, check the Googlebot view</dd>
-          <dt>TF-IDF, cosine similarity</dt><dd>Content gap tool</dd>
-          <dt>LLM tool calling</dt><dd>SEO agent experiment</dd>
-        </dl>
-      </div>
-      <div>
-        <h3>Shipping</h3>
-        <dl>
-          <dt>Git and GitHub</dt><dd>All of it</dd>
-          <dt>Vercel</dt><dd>This page, Winsome, to-do list</dd>
-          <dt>alwaysdata</dt><dd>Hardware store</dd>
+        <h3>Where I've worked</h3>
+        <ol class="jobs">
+          <li><p class="when">Nov 2026 to now</p><div><h4>One Percent Digital</h4><p>SEO intern. Competitor analysis, content gap analysis and technical SEO, at an agency that gets businesses found on Google and in AI search.</p></div></li>
+          <li><p class="when">Apr to Oct 2026</p><div><h4>DeployIT</h4><p>Assistant developer. Built features, routing and database work on the MERN stack, and hunted down bugs.</p></div></li>
+          <li><p class="when">Jul 2025 to Feb 2026</p><div><h4>Veltrix</h4><p>Intern. Built and tested backend features and REST APIs with Python and Flask, and kept the responsive pages up to date.</p></div></li>
+        </ol>
+        <h3>What I work with</h3>
+        <dl class="kit">
+          <dt>Front end</dt><dd>HTML, CSS, JavaScript, React, Three.js</dd>
+          <dt>Back end</dt><dd>Python, Flask, FastAPI, SQLAlchemy, Node, Express, MongoDB, REST APIs</dd>
+          <dt>SEO</dt><dd>Competitor and content gap analysis, on-page SEO, structured data, Search Console</dd>
+          <dt>Shipping</dt><dd>Git, GitHub, Vercel, alwaysdata</dd>
         </dl>
       </div>
     </div>
-    <p class="also">Also in the toolbox: TypeScript, PostgreSQL, Supabase, Cloudflare, PythonAnywhere, ChromaDB, Render and Neon.</p>
   </section>
 
   <section class="contact" id="contact" aria-labelledby="contact-h">
     <div class="contact-in">
       <div class="write">
-        <h2 id="contact-h">Say hi</h2>
-        <p class="lead">Tell me about your project. I reply to every message. It's <time id="ktm">day or night</time> in Kathmandu.</p>
+        <h2 id="contact-h">Tell me what you need</h2>
+        <p class="lead">I reply to every message. It's <time id="ktm">day or night</time> in Kathmandu.</p>
         <form id="msg-form">
           <fieldset>
             <legend>I need</legend>
             <label><input type="radio" name="what" id="w1" value="a website" checked><span>a website</span></label>
             <label><input type="radio" name="what" id="w2" value="an online store"><span>an online store</span></label>
             <label><input type="radio" name="what" id="w3" value="SEO help"><span>SEO help</span></label>
-            <label><input type="radio" name="what" id="w4" value="an AI tool"><span>an AI tool</span></label>
           </fieldset>
           <fieldset>
             <legend>for</legend>
@@ -272,12 +212,9 @@
   </section>
 </main>
 
-<footer><p>© 2026 Abhinav Nepal</p><p>If something here is broken, you probably clicked it.</p></footer>
+<footer><p>© 2026 Abhinav Nepal</p><p>Made in Kathmandu</p></footer>
 
-<div class="switch" role="group" aria-label="View this page as">
-  <button type="button" id="as-human" aria-pressed="true">People</button>
-  <button type="button" id="as-bot" aria-pressed="false">Googlebot</button>
-</div>
+<button class="back" type="button" id="as-human" hidden>Back to the normal page</button>
 
 <script type="module" src="js/main.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>

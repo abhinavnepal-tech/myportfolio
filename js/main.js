@@ -1,11 +1,8 @@
-import { gapTool, tabs } from './gap-tool.js';
 import { ownAudit } from './own-audit.js';
 import { googlebotView } from './googlebot.js';
 
 const $ = (id) => document.getElementById(id);
-gapTool({ form: $('gap-form'), mine: $('gap-mine'), theirs: $('gap-theirs'), out: $('gap-out') });
-ownAudit({ form: $('own'), input: $('own-site'), log: $('log') });
-tabs(document.querySelector('.tabs'));
+ownAudit({ form: $('own'), input: $('own-site'), out: $('log') });
 
 // ---- the clay guy -------------------------------------------------------------
 const stage = $('stage'), stage2 = $('stage2'), button = $('break'), hint = $('hint');
@@ -21,7 +18,7 @@ function onState(state, script) {
   } else {
     button.textContent = 'Break me';
     if (script === 'nepali') hint.textContent = 'अभिनव is Abhinav in Nepali. It means new.';
-    else hint.textContent = 'Or click him. Go on, he can take it.';
+    else hint.textContent = "He's made of clay. He can take it.";
   }
 }
 // The page opens with a still picture, so it is fast and light. The live 3D loads when the
@@ -75,17 +72,6 @@ button.addEventListener('click', hit);
 $('poster').addEventListener('click', hit);
 
 googlebotView({ onChange(on) { bot = on; place(); } });
-
-// ---- experience bars, drawn to scale from July 2025 to today --------------------
-{
-  const month = (s) => { const [y, m] = s.split('-').map(Number); return y * 12 + m - 1; };
-  const now = new Date(), start = month('2025-07'), end = Math.max(now.getFullYear() * 12 + now.getMonth(), month('2026-12')) + 1;
-  for (const li of $('timeline').children) {
-    const from = month(li.dataset.from), to = li.dataset.to ? month(li.dataset.to) + 1 : end;
-    li.style.setProperty('--at', ((from - start) / (end - start)) * 100);
-    li.style.setProperty('--len', ((to - from) / (end - start)) * 100);
-  }
-}
 
 // ---- contact: the message writes itself -------------------------------------------
 {
