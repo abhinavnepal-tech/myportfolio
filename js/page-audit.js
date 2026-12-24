@@ -1,7 +1,7 @@
-// Reads the live page the way the SEO agent's scraper does, plus a few checks of its own.
+// Reads the live page: its tags, headings, links and structured data.
 const visible = () => {
   const c = document.querySelector('main').cloneNode(true);
-  c.querySelectorAll('.log, .alt, script').forEach((n) => n.remove());
+  c.querySelectorAll('.out, .shelf, .alt, script').forEach((n) => n.remove());
   return c;
 };
 export function readPage() {
@@ -25,9 +25,4 @@ export function readPage() {
     words: text(m).split(' ').length,
     types,
   };
-}
-export function loadTime() {
-  const n = performance.getEntriesByType('navigation')[0];
-  const ms = n ? (n.domContentLoadedEventEnd || n.domInteractive) - n.startTime : 0;
-  return ms > 0 ? (ms / 1000).toFixed(2) : null;
 }

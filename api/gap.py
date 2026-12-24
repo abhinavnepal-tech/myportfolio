@@ -24,7 +24,7 @@ from collections import Counter, defaultdict
 sys.path.insert(0, os.path.dirname(__file__))
 from _fetch import Refused, Tool, clean_host, download, fetch   # noqa: E402
 
-MAX_PAGES = 1500        # per site
+MAX_PAGES = 5000        # per site
 MAX_MAPS = 8            # sitemap files read per site
 SAME = 0.38             # above this, two pages count as the same topic
 SECONDS = 22            # to read one site
@@ -35,7 +35,7 @@ page pages part per post posts really should so some such than that the their th
 under until up use used using very via want was way we were what when where which while who why will with within without
 you your html php htm aspx index amp vs versus ultimate guide complete tips ways things everything need know every here
 www en us uk blog blogs article articles news resource resources learn category lesson intro introduction overview faq faqs video videos
-webinar webinars archive archives download downloads list lists chapter example examples full free step steps year years day days""".split())
+webinar webinars archive archives download downloads list lists chapter example examples full step steps year years day days""".split())
 BORING = re.compile(r"/(tag|tags|author|authors|page|feed|cart|checkout|login|signin|signup|register|account|wp-content|wp-json|search|privacy[\w-]*|terms[\w-]*|cookie[\w-]*|legal|contact[\w-]*|about[\w-]*|careers?|jobs?|sitemap[\w-]*|thank-you[\w-]*|unsubscribe|press|status)(/|$)", re.I)
 LOCALE = re.compile(r"^/(?!en(?:[-_/]|$))[a-z]{2}(?:[-_][a-z]{2,4})?(?:/|$)", re.I)
 
@@ -110,7 +110,7 @@ def site_pages(host):
             text = re.sub(r"[^\w]+", "-", re.sub(r"<[^>]+>|&\w+;", " ", h)).strip("-").lower()
             if text:
                 pages.setdefault("/" + text[:120], url)
-    return {"host": home.hostname, "pages": pages, "source": source}
+    return {"host": home.hostname, "pages": pages, "source": source, "capped": len(pages) >= MAX_PAGES}
 
 
 # ---- words and vectors ------------------------------------------------------------------
@@ -135,10 +135,17 @@ def words(path, skip):
     return out
 
 
+LOUD = {w: w.upper() for w in "seo ai api aeo geo ppc url html css js uk usa faq crm b2b diy pdf ux ui".split()}
+
+
+def tidy(text):
+    text = " ".join(LOUD.get(w, w) for w in text.split())
+    return (text[:1].upper() + text[1:])[:90]
+
+
 def label(path):
     text = re.sub(r"\.\w{2,5}$", "", [p for p in path.split("/") if p][-1])
-    text = re.sub(r"[-_+]+", " ", text).strip()
-    return (text[:1].upper() + text[1:])[:90]
+    return tidy(re.sub(r"[-_+]+", " ", text).strip())
 
 
 def vectors(docs, idf):
@@ -196,24 +203,30 @@ def compare(mine, theirs):
     def lift(k):
         return min(4, math.log2(((use_b[k] + 0.5) / (len(b) + 1)) / ((use_a[k] + 0.5) / (len(a) + 1))))
 
+    brand = "".join(re.split(r"[.\-]", bare(theirs["host"]))[:-1])
+
+    def own_name(k):        # "himalayan glacier" on himalayanglacier.com is their name, not a topic
+        text = "".join(name[t].most_common(1)[0][0] for t in k)
+        return len(text) > 3 and text in brand
+
     groups, left, most = [], list(gaps), max(4, len(gaps) * 0.2)
     while left and len(groups) < 8:
         count = Counter(k for _, _, ts in left for k in keys(ts))
-        score = {k: n * lift(k) * (1.8 if len(k) == 2 else 1) for k, n in count.items() if 2 <= n <= most and lift(k) > 1}
+        score = {k: n * lift(k) * (1.8 if len(k) == 2 else 1) for k, n in count.items() if 2 <= n <= most and lift(k) > 1 and not own_name(k)}
         if not score:
             break
         best = max(score, key=lambda k: (score[k], k))
         inside = [g for g in left if best in keys(g[2])]
         left = [g for g in left if best not in keys(g[2])]
         title = " ".join(name[t].most_common(1)[0][0] for t in best)
-        groups.append({"topic": title[:1].upper() + title[1:], "count": len(inside), "pages": [{"title": label(p), "url": u} for p, u, _ in inside[:3]]})
+        groups.append({"topic": tidy(title), "count": len(inside), "pages": [{"title": label(p), "url": u} for p, u, _ in inside[:3]]})
     for p, u, terms in sorted(left, key=lambda g: -len(g[2])):      # fill up with single pages
         if len(groups) >= 6:
             break
         groups.append({"topic": label(p), "count": 1, "pages": [{"title": label(p), "url": u}]})
     return {
-        "mine": {"host": mine["host"], "pages": len(a), "source": mine["source"]},
-        "theirs": {"host": theirs["host"], "pages": len(b), "source": theirs["source"]},
+        "mine": {"host": mine["host"], "pages": len(a), "source": mine["source"], "capped": mine.get("capped", False)},
+        "theirs": {"host": theirs["host"], "pages": len(b), "source": theirs["source"], "capped": theirs.get("capped", False)},
         "shared": shared, "gaps": len(gaps), "topics": sorted(groups, key=lambda g: -g["count"]),
     }
 

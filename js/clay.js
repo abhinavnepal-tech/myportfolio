@@ -1,4 +1,5 @@
 // The clay version of me. Every part is a separate piece, so he can be smashed.
+// In the contact section the same clay becomes letters that fall as you type.
 // three.js draws him, cannon-es makes the pieces fall.
 import * as THREE from 'three';
 import * as CANNON from 'cannon-es';
@@ -76,6 +77,7 @@ export function createClay({ onState = () => {} } = {}) {
   const M = {
     skin: clay(COLOR.skin), shade: clay(COLOR.shade), hair: clay(COLOR.hair, { roughness: 0.55 }), tee: clay(COLOR.tee),
     lip: clay(COLOR.lip), letter: clay(COLOR.letter, { bumpScale: 1.1 }),
+    typed: [0xff6b2c, 0xffefc9, 0xaab4ff, 0xf0b48a].map((c) => clay(c, { bumpScale: 1.1 })),
     head: clay(0xffffff, { vertexColors: true }),
     eye: new THREE.MeshStandardMaterial({ color: COLOR.white, roughness: 0.25 }),
     pupil: new THREE.MeshStandardMaterial({ color: 0x120d0b, roughness: 0.12 }),
@@ -245,7 +247,7 @@ export function createClay({ onState = () => {} } = {}) {
   function layout() {
     const portrait = canvas.clientWidth / canvas.clientHeight < 0.95;
     if (view === 'contact') {
-      bustX = 0; frame = { w: 4.2, floorAt: 1.0, top: 5.0, front: 1.1, wall: 1 };
+      bustX = 0; frame = { w: 5.6, floorAt: 0.975, top: 4.9, front: 1.6, wall: 1.5 };
       return;
     }
     const [a, b] = SETS[script];
@@ -293,7 +295,8 @@ export function createClay({ onState = () => {} } = {}) {
     camera.updateProjectionMatrix();
     walls.x = Math.max(2, tan * aspect * dist * 0.97);
     if (state !== 'broken') settle();
-    dirty = true;
+    if (inPit()) { left.position.x = -walls.x; right.position.x = walls.x; pit.forEach((p) => p.body.wakeUp()); }
+    dirty = true; touched = 0;
   }
 
   // ---- physics -------------------------------------------------------------------------
@@ -315,7 +318,7 @@ export function createClay({ onState = () => {} } = {}) {
   broom.position.set(0, -20, 0); world.addBody(broom);
 
   function smash(at = V(bustX, HEAD_Y, 1.2)) {
-    if (state === 'broken' || state === 'rebuild') return;
+    if (inPit() || state === 'broken' || state === 'rebuild') return;
     if (calm.matches) { swap(); setLetters(); fit(); settle(); say('whole'); return; }
     left.position.x = -walls.x; right.position.x = walls.x; front.position.z = frame.wall;
     pieces.forEach((p) => {
@@ -345,6 +348,45 @@ export function createClay({ onState = () => {} } = {}) {
     broom.position.y = -20;
     state = 'rebuild'; since = 0; fit(); say('rebuild');
   }
+  // ---- the contact section: letters that fall as you type -------------------------------------
+  const pit = [];
+  const inPit = () => view === 'contact';
+  function drop(ch, { size = 1.15, x = (rnd() - 0.5) * walls.x * 1.3, y = 6.4 + rnd() * 1.5, spin = 5, mat = M.typed[Math.floor(rnd() * M.typed.length)], keep = false } = {}) {
+    const known = GLYPHS[ch], m = known ? mesh(geometryFor(ch), mat) : mesh(unit, mat);
+    const box = known ? [geometryFor(ch).userData.w / 2 * size * 0.92, geometryFor(ch).userData.h / 2 * size, 0.11 * size] : null;
+    const b = new CANNON.Body({ mass: size * 2, linearDamping: 0.05, angularDamping: 0.25, collisionFilterGroup: 2, collisionFilterMask: 1 | 2 | 4 });
+    b.sleepSpeedLimit = 0.3; b.sleepTimeLimit = 0.4;
+    b.addShape(box ? new CANNON.Box(new CANNON.Vec3(...box)) : new CANNON.Sphere(0.2 * size));
+    b.position.set(x, y, -0.3 + rnd() * 0.8);
+    b.angularVelocity.set((rnd() - 0.5) * spin, (rnd() - 0.5) * spin, (rnd() - 0.5) * spin);
+    m.scale.setScalar(known ? size : 0.2 * size);
+    scene.add(m); world.addBody(b);
+    pit.push({ obj: m, body: b, mid: V(0, box ? box[1] : 0, 0), size: m.scale.x, keep, going: 0 });
+    const extra = pit.filter((p) => !p.keep && !p.going);
+    if (extra.length > (small.matches ? 45 : 70)) extra[0].going = 0.01;
+    dirty = true; touched = 0;
+  }
+  function empty() { pit.splice(0).forEach((p) => { scene.remove(p.obj); world.removeBody(p.body); }); }
+  function greet() {
+    drop('H', { size: 3.3, x: -1.2, y: 2.6, spin: 0.1, mat: M.letter, keep: true });
+    drop('I', { size: 3.3, x: 0.85, y: 3.4, spin: 0.1, mat: M.letter, keep: true });
+  }
+  const forward = () => { if (calm.matches) for (let i = 0; i < 260; i++) world.step(1 / 60); };   // no motion: show the end result
+  function stepPit(dt) {
+    sweep();
+    if (!calm.matches) world.step(1 / 60, dt, 3);
+    for (let i = pit.length - 1; i >= 0; i--) {
+      const p = pit[i];
+      p.obj.quaternion.copy(p.body.quaternion);
+      p.obj.position.copy(p.mid).applyQuaternion(p.obj.quaternion).negate().add(p.body.position);
+      if (p.going) {
+        p.going += dt * 5;
+        if (p.going >= 1) { scene.remove(p.obj); world.removeBody(p.body); pit.splice(i, 1); } else p.obj.scale.setScalar(p.size * (1 - p.going));
+      }
+    }
+  }
+  const settled = () => pit.every((p) => !p.going && p.body.sleepState === CANNON.Body.SLEEPING);
+
   // ---- per-frame ----------------------------------------------------------------------------
   let hop = 9, tier = 0, frames = 0, slow = 0, touched = 0;
   let state = 'whole', since = 0, dirty = true, clock = 0, visible = true, blinkAt = 2, hover = 0, squash = 0;
@@ -373,6 +415,7 @@ export function createClay({ onState = () => {} } = {}) {
     headQ.setFromEuler(e);
   }
   function draw() {
+    if (inPit()) { renderer.render(scene, camera); return; }
     pieces.forEach((p) => {
       if (p.im) { p.im.setMatrixAt(p.index, mat4.compose(p.pos, p.q, sc.setScalar(p.scale * (p.pop ?? 1)))); return; }
       p.obj.position.copy(p.pos); p.obj.quaternion.copy(p.q);
@@ -393,8 +436,19 @@ export function createClay({ onState = () => {} } = {}) {
     });
     renderer.render(scene, camera);
   }
+  // the cursor is an invisible ball that pushes loose pieces
+  function sweep() {
+    if (ndc.x > 5) { broom.position.y = -20; return; }
+    ray.setFromCamera(ndc, camera);
+    const o = ray.ray.origin, d = ray.ray.direction, t = (0.4 - o.z) / d.z, x = o.x + d.x * t, y = Math.max(0.5, o.y + d.y * t);
+    const bx = broom.position.y < -5 ? x : broom.position.x, by = broom.position.y < -5 ? y : broom.position.y;
+    broom.velocity.set(clamp((x - bx) * 12, -16, 16), clamp((y - by) * 12, -16, 16), 0);
+    broom.position.set(bx, by, 0.4);
+    if (broom.velocity.length() > 0.5) (inPit() ? pit : pieces).forEach((p) => { if (p.body.sleepState && p.body.position.distanceTo(broom.position) < 2.6) p.body.wakeUp(); });
+  }
   function step(dt) {
     clock += dt; since += dt;
+    if (inPit()) { stepPit(dt); return; }
     if (state === 'whole') {
       poseHead(dt);
       hop += dt;
@@ -403,14 +457,7 @@ export function createClay({ onState = () => {} } = {}) {
     } else if (state === 'broken') {
       // pieces start out overlapping, so give them a moment to fly apart before they collide
       pieces.forEach((p) => { p.body.collisionFilterMask = since > (p.box ? 0.85 : 0.28) ? 1 | 2 | 4 : p.name === 'letter' && since < 0.18 ? 0 : 1; });
-      if (since > 0.8 && ndc.x < 5) {
-        ray.setFromCamera(ndc, camera);
-        const o = ray.ray.origin, d = ray.ray.direction, t = (0.4 - o.z) / d.z, x = o.x + d.x * t, y = Math.max(0.5, o.y + d.y * t);
-        const bx = broom.position.y < -5 ? x : broom.position.x, by = broom.position.y < -5 ? y : broom.position.y;
-        broom.velocity.set(clamp((x - bx) * 12, -16, 16), clamp((y - by) * 12, -16, 16), 0);
-        broom.position.set(bx, by, 0.4);
-        if (broom.velocity.length() > 0.5) pieces.forEach((p) => { if (p.body.sleepState && p.body.position.distanceTo(broom.position) < 2.2) p.body.wakeUp(); });
-      }
+      if (since > 0.8) sweep();
       world.step(1 / 60, dt, 3);
       pieces.forEach((p) => { p.q.copy(p.body.quaternion); p.pos.copy(p.mid).applyQuaternion(p.q).negate().add(p.body.position); });
       if (since > 14) rebuild();
@@ -440,7 +487,7 @@ export function createClay({ onState = () => {} } = {}) {
       if (frames >= 22) { if (slow > 10) { tier++; if (tier === 1) { renderer.setPixelRatio(1); key.shadow.mapSize.set(1024, 1024); key.shadow.map?.dispose(); key.shadow.map = null; fit(); } } frames = slow = 0; }
     }
     touched += raw;
-    if (tier === 2 && state === 'whole' && hop > 1.4 && touched > 1) return;
+    if (inPit() ? touched > 1 && settled() : tier === 2 && state === 'whole' && hop > 1.4 && touched > 1) return;
     dirty = false;
     step(dt); draw();
   }
@@ -456,7 +503,7 @@ export function createClay({ onState = () => {} } = {}) {
     const r = canvas.getBoundingClientRect();
     if (ev.clientY < r.top || ev.clientY > r.bottom) { ndc.set(9, 9); return; }
     ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, 1 - ((ev.clientY - r.top) / r.height) * 2);
-    if (ev.target === canvas && state === 'whole' && ev.pointerType !== 'touch') {
+    if (ev.target === canvas && !inPit() && state === 'whole' && ev.pointerType !== 'touch') {
       const on = !!hit(); hover = on ? 1 : 0; canvas.style.cursor = on ? 'pointer' : '';
     } else hover = 0;
     dirty = true; touched = 0;
@@ -464,6 +511,16 @@ export function createClay({ onState = () => {} } = {}) {
   canvas.addEventListener('click', (ev) => {
     const r = canvas.getBoundingClientRect();
     ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, 1 - ((ev.clientY - r.top) / r.height) * 2);
+    if (inPit()) {        // a click makes everything nearby jump
+      ray.setFromCamera(ndc, camera);
+      const o = ray.ray.origin, d = ray.ray.direction, at = o.clone().addScaledVector(d, -o.z / d.z);
+      pit.forEach(({ body: b }) => {
+        const near = 1 - Math.hypot(b.position.x - at.x, b.position.y - at.y) / 3.4;
+        if (near > 0) { b.wakeUp(); b.velocity.y += 9 * near; b.velocity.x += (b.position.x - at.x) * 2.5 * near; b.angularVelocity.set((rnd() - 0.5) * 9 * near, (rnd() - 0.5) * 6 * near, (rnd() - 0.5) * 9 * near); }
+      });
+      touched = 0;
+      return;
+    }
     const h = hit();
     if (state === 'whole' && h) smash(h.point.clone().add(V(0, 0, 0.5)));
   });
@@ -474,14 +531,22 @@ export function createClay({ onState = () => {} } = {}) {
     if (canvas.parentElement === el) return;
     pieces.forEach((p) => { if (p.body) world.removeBody(p.body); p.body = null; p.pop = 1; });
     ro.disconnect(); el.append(canvas); view = name; floorLine = floor; state = 'whole';
+    pieces.forEach((p) => { if (p.obj) p.obj.visible = !inPit(); });
+    curlMeshes.forEach((m) => { m.visible = !inPit(); });
+    empty(); broom.position.y = -20;
     setLetters(); fit(); settle(); ro.observe(el); say('whole');
+    left.position.x = -walls.x; right.position.x = walls.x; front.position.z = frame.wall;
+    if (inPit()) { greet(); forward(); }
     dirty = true;
   }
   return {
     canvas, mount, smash, rebuild, hello: () => { if (!calm.matches) hop = 0; },
+    type: (text) => { if (inPit()) { [...text.toUpperCase()].filter((c) => c.trim()).slice(0, 16).forEach((c, i) => (calm.matches ? drop(c) : setTimeout(() => inPit() && drop(c), i * 55))); forward(); } },
+    untype: (n) => { pit.filter((p) => !p.keep && !p.going).slice(-n).forEach((p) => { p.going = 0.01; }); touched = 0; },
+    cheer: () => { pit.forEach(({ body: b }) => { b.wakeUp(); b.velocity.y += 7 + rnd() * 5; b.angularVelocity.set((rnd() - 0.5) * 8, (rnd() - 0.5) * 8, (rnd() - 0.5) * 8); }); touched = 0; },
     toggle: () => (state === 'broken' ? rebuild() : smash()),
     setVisible: (v) => { visible = v; dirty = true; },
     start: () => { requestAnimationFrame(loop); },
-    debug: { step, draw, pieces, curls: curls.length, get state() { return state; } },
+    debug: { step, draw, pieces, pit, curls: curls.length, get state() { return state; } },
   };
 }

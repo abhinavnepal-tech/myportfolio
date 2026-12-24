@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abhinav Nepal | Full-stack developer and SEO, Kathmandu</title>
-<meta name="description" content="Abhinav Nepal is a full-stack developer in Kathmandu who builds websites, online stores and AI tools, then gets them found on Google. See his work and say hi.">
+<meta name="description" content="Abhinav Nepal is a full-stack developer in Kathmandu who builds websites, online stores and SEO tools, then gets them found on Google. See his work and say hi.">
 <link rel="canonical" href="https://www.abhinavnepal.com.np/">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Abhinav Nepal, full-stack developer and SEO">
@@ -13,7 +13,8 @@
 <meta property="og:image" content="https://www.abhinavnepal.com.np/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#2a3bf5">
-<link rel="icon" href="img/icon.png">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="alternate icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..800&family=Modak&display=swap">
@@ -49,7 +50,7 @@
       "worksFor": { "@type": "Organization", "name": "One Percent Digital", "url": "https://op.digital/" },
       "alumniOf": { "@type": "EducationalOrganization", "name": "Global College International" },
       "address": { "@type": "PostalAddress", "addressLocality": "Kathmandu", "addressCountry": "NP" },
-      "knowsAbout": ["Search engine optimization", "Competitor analysis", "Content gap analysis", "Web development", "Python", "Flask", "FastAPI", "JavaScript", "React", "Node.js", "LLM tool calling"],
+      "knowsAbout": ["Search engine optimization", "Competitor analysis", "Content gap analysis", "Web development", "Python", "Flask", "FastAPI", "TF-IDF", "JavaScript", "React", "Node.js", "LLM tool calling"],
       "sameAs": ["https://github.com/abhinavnepal-tech", "https://www.linkedin.com/in/abhinav-nepal-0206a7366"]
     }
   ]
@@ -93,75 +94,88 @@
   </section>
 
   <section class="work" id="work" aria-labelledby="work-h">
-    <article class="agent">
+    <article class="tools">
       <h2 id="work-h">Work</h2>
-      <div class="pair">
-        <div class="say">
-          <h3>An SEO agent that audits websites</h3>
-          <p>Try it on your own site. Give it a domain and a language model decides which tool to use: a scraper that reads titles, H1s and meta descriptions, Google PageSpeed for the mobile score, or a small ChromaDB knowledge base of fixes. It remembers the chat, so you can ask follow-ups.</p>
-          <p class="tech">Python, FastAPI, ChromaDB, OpenAI tool calling</p>
-          <p class="go"><a href="https://github.com/abhinavnepal-tech/learning-llms-and-api">Read the agent's code</a></p>
-        </div>
-        <div class="console" id="console">
-          <div class="bar"><span id="log-title">Auditing this page</span><button type="button" id="rerun">Run again</button></div>
-          <ol class="log" id="log" aria-live="polite"></ol>
-          <form class="own" id="own">
-            <label for="own-site">Now try your own website</label>
-            <div><input id="own-site" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="example.com" maxlength="200"><button type="submit">Audit it</button></div>
-          </form>
-          <p class="fine">The first run is a replay on this page. Yours is a real audit. It reads only the public homepage.</p>
+      <div class="intro">
+        <h3>See what a competitor covers and you don't</h3>
+        <div>
+          <p>Content gap analysis is part of my SEO internship, so I turned it into a tool. Type your site and a rival's. It reads both sitemaps and lists the topics they write about and you don't.</p>
+          <p class="tech">Python, TF-IDF, cosine similarity, running on Vercel</p>
         </div>
       </div>
+      <div class="panel">
+        <div class="tabs" role="tablist" aria-label="SEO tools">
+          <button type="button" role="tab" id="tab-gap" aria-controls="gap" aria-selected="true">Content gap</button>
+          <button type="button" role="tab" id="tab-check" aria-controls="check" aria-selected="false" tabindex="-1">Page check</button>
+        </div>
+        <div id="gap" role="tabpanel" aria-labelledby="tab-gap">
+          <form id="gap-form" class="ask two">
+            <label for="gap-mine">Your site<input id="gap-mine" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="yoursite.com" maxlength="200"></label>
+            <label for="gap-theirs">A competitor<input id="gap-theirs" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="theirsite.com" maxlength="200"></label>
+            <button type="submit">Find the gaps</button>
+          </form>
+          <div id="gap-out" class="out" aria-live="polite"></div>
+        </div>
+        <div id="check" role="tabpanel" aria-labelledby="tab-check" hidden>
+          <form id="own" class="ask">
+            <label for="own-site">A website<input id="own-site" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="yoursite.com" maxlength="200"></label>
+            <button type="submit">Check the page</button>
+          </form>
+          <ol class="log out" id="log" aria-live="polite"><li class="idle">Ten checks on any homepage: title, description, headings, alt text, structured data and more.</li></ol>
+        </div>
+      </div>
+      <ol class="how">
+        <li><b>Read.</b> Both sitemaps give the list of pages each site shows Google.</li>
+        <li><b>Compare.</b> Every page becomes a vector of weighted words. Pages pointing the same way cover the same topic.</li>
+        <li><b>Group.</b> Pages with no close match are the gaps, sorted into topics.</li>
+      </ol>
     </article>
 
     <article class="store">
-      <div class="shots">
-        <img class="big" src="img/hardware-store.webp" width="1279" height="710" loading="lazy" alt="Home and Finishing hardware store homepage with the headline Built tough, forged to last">
-        <img class="over" src="img/hardware-admin.webp" width="940" height="815" loading="lazy" alt="Catalog admin form with fields for SKU, price, name, category and product image">
+      <div class="intro">
+        <h3>A hardware store its owner runs alone</h3>
+        <div>
+          <p>Home and Finishing is a hardware shop in Bhaktapur. The owner logs in, fills in a short form, and the product is on the site. No developer, no waiting. Try it: add something to the shop.</p>
+          <p class="tech">Python, Flask, SQLAlchemy, hosted on alwaysdata</p>
+          <p class="go"><a href="https://abhinav.alwaysdata.net/">Visit the store</a> <a href="https://github.com/abhinavnepal-tech/hardware-site-with-admin-page">Read the store's code</a></p>
+        </div>
       </div>
-      <div class="say">
-        <h3>A hardware store the owner can run</h3>
-        <p>A storefront for Home and Finishing in Bhaktapur, with an admin panel behind a login. The owner fills in a name, price and photo, and the product appears in the catalogue straight away. Nobody has to call a developer to list a drill.</p>
-        <p class="tech">Python, Flask, SQLAlchemy, hosted on alwaysdata</p>
-        <p class="go"><a href="https://abhinav.alwaysdata.net/">Visit the store</a> <a href="https://github.com/abhinavnepal-tech/hardware-site-with-admin-page">Read the store's code</a></p>
+      <div class="shop">
+        <form id="shop-form" novalidate>
+          <p class="shop-t">Add a product</p>
+          <label for="p-name">Name<input id="p-name" type="text" maxlength="60" value="Impact Driver 18V"></label>
+          <label for="p-price">Price in rupees<input id="p-price" type="text" inputmode="numeric" maxlength="9" value="12500"></label>
+          <label for="p-cat">Category<select id="p-cat"><option value="power">Power tools</option><option value="hand">Hand tools</option><option value="fasteners">Fasteners and fixings</option><option value="plumbing">Plumbing</option><option value="electrical">Electrical</option><option value="paint">Paint and supplies</option><option value="safety">Safety gear</option><option value="measuring">Measuring tools</option></select></label>
+          <label for="p-badge">Badge<select id="p-badge"><option value="New">New</option><option value="Best seller">Best seller</option><option value="Sale">Sale</option><option value="">None</option></select></label>
+          <label class="file" for="p-photo"><span id="p-photo-t">Add a photo</span><input id="p-photo" type="file" accept="image/*"></label>
+          <p class="err" id="p-err" role="alert"></p>
+          <button type="submit">Save product</button>
+        </form>
+        <ul class="shelf" id="shelf" aria-live="polite" aria-label="Products in the shop"></ul>
       </div>
+      <p class="fine">This copy runs in your browser, and your photo stays there. The real one saves to a database behind a login.</p>
     </article>
 
     <article class="skin">
       <div class="say">
-        <h3>A website for a skincare brand</h3>
-        <p>Winsome Lifesciences sells face care in Kathmandu. I built them a responsive site with a product page you can search and filter, wrote the on-page SEO, and connected it to Google Search Console.</p>
+        <h3>A skincare brand's whole catalogue, online</h3>
+        <p>Winsome Lifesciences makes face care in Kathmandu. I built their site: every product with its photo and what it does, a search box and filters by type, on-page SEO, and Google Search Console so the pages get indexed.</p>
         <p class="tech">HTML, CSS, JavaScript, on-page SEO</p>
         <!-- When winsomelifesciences.com is renewed, point this link at https://www.winsomelifesciences.com/ -->
         <p class="go"><a href="https://facecare-site.vercel.app/">Visit Winsome</a> <a href="https://github.com/abhinavnepal-tech/facecare-site">Read the site's code</a></p>
       </div>
-      <div class="shots">
-        <img class="big" src="img/winsome-home.webp" width="1280" height="760" loading="lazy" alt="Winsome Lifesciences homepage with the headline Glow naturally with Winsome Lifesciences">
-        <img class="over" src="img/winsome-products.webp" width="1280" height="800" loading="lazy" alt="Winsome products page with a search box and filters for sunscreen, moisturizer, facewash, creams and oils">
+      <div class="screens">
+        <div class="desk"><img src="img/winsome-desktop.webp" width="1100" height="2578" loading="lazy" alt="Winsome Lifesciences homepage, scrolling from the headline Glow naturally with Winsome Lifesciences to the featured sunscreen, moisturizer and facewash"></div>
+        <div class="phone"><img src="img/winsome-phone.webp" width="480" height="3200" loading="lazy" alt="Winsome product list on a phone, with a search box, filters and product cards"></div>
       </div>
     </article>
 
-    <article class="todo">
-      <div class="pair">
-        <div class="say">
-          <h3>A to-do list you can use right here</h3>
-          <p>The same app, running in this page. Add a task, tick it off, filter the list. It saves in your browser, so it survives a refresh. I've started you off with three, and they tick themselves when you do them.</p>
-          <p class="tech">Plain JavaScript, no framework</p>
-          <p class="go"><a href="https://github.com/abhinavnepal-tech/to-do-list">Read the app's code</a></p>
-        </div>
-        <div class="app" id="todo-app">
-          <form id="todo-form">
-            <label for="task-input">What needs to be done?</label>
-            <div class="row"><input id="task-input" type="text" maxlength="100" autocomplete="off"><button type="submit">Add</button></div>
-          </form>
-          <div class="filters" role="group" aria-label="Filter tasks">
-            <button type="button" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" data-filter="active" aria-pressed="false">Active</button>
-            <button type="button" data-filter="completed" aria-pressed="false">Completed</button>
-          </div>
-          <ul id="todo-list"></ul>
-        </div>
-      </div>
+    <article class="small">
+      <h3>Smaller things</h3>
+      <ul>
+        <li><a href="https://to-do-list-iota-ashy.vercel.app/">To-do list</a><p>Add, tick off and filter tasks. Saves in the browser. Plain JavaScript.</p></li>
+        <li><a href="https://github.com/abhinavnepal-tech/learning-llms-and-api">SEO agent experiment</a><p>How I learned LLM tool calling: a model that picks between three SEO tools to answer a question. Python and FastAPI.</p></li>
+      </ul>
     </article>
   </section>
 
@@ -194,7 +208,7 @@
         <h3>Front end</h3>
         <dl>
           <dt>HTML and CSS</dt><dd>Everything on this page</dd>
-          <dt>JavaScript</dt><dd>To-do list, Winsome, hardware store</dd>
+          <dt>JavaScript</dt><dd>Winsome, hardware store, this page</dd>
           <dt>React</dt><dd>DeployIT</dd>
           <dt>Three.js</dt><dd>The clay guy up top</dd>
         </dl>
@@ -202,8 +216,9 @@
       <div>
         <h3>Back end</h3>
         <dl>
-          <dt>Python and Flask</dt><dd>Hardware store, Veltrix</dd>
-          <dt>FastAPI</dt><dd>SEO agent</dd>
+          <dt>Python</dt><dd>Content gap tool, hardware store</dd>
+          <dt>Flask</dt><dd>Hardware store, Veltrix</dd>
+          <dt>FastAPI</dt><dd>SEO agent experiment</dd>
           <dt>SQLAlchemy</dt><dd>Hardware store</dd>
           <dt>Node, Express, MongoDB</dt><dd>DeployIT</dd>
           <dt>REST APIs</dt><dd>Veltrix, hardware store</dd>
@@ -213,12 +228,12 @@
         <h3>SEO and AI</h3>
         <dl>
           <dt>Competitor analysis</dt><dd>One Percent Digital</dd>
-          <dt>Content gap analysis</dt><dd>One Percent Digital</dd>
+          <dt>Content gap analysis</dt><dd>One Percent Digital, the tool above</dd>
           <dt>On-page SEO</dt><dd>Winsome, this page</dd>
           <dt>Search Console</dt><dd>Winsome, this page</dd>
           <dt>Structured data</dt><dd>This page, check the Googlebot view</dd>
-          <dt>LLM tool calling</dt><dd>SEO agent</dd>
-          <dt>ChromaDB</dt><dd>SEO agent</dd>
+          <dt>TF-IDF, cosine similarity</dt><dd>Content gap tool</dd>
+          <dt>LLM tool calling</dt><dd>SEO agent experiment</dd>
         </dl>
       </div>
       <div>
@@ -230,7 +245,7 @@
         </dl>
       </div>
     </div>
-    <p class="also">Also in the toolbox: TypeScript, PostgreSQL, Supabase, Cloudflare, PythonAnywhere, Render and Neon.</p>
+    <p class="also">Also in the toolbox: TypeScript, PostgreSQL, Supabase, Cloudflare, PythonAnywhere, ChromaDB, Render and Neon.</p>
   </section>
 
   <section class="contact" id="contact" aria-labelledby="contact-h">
@@ -267,7 +282,7 @@
           <li><a href="https://www.abhinavnepal.com.np/hey.pdf">Résumé (PDF)</a></li>
         </ul>
       </div>
-      <div class="stage2" id="stage2"></div>
+      <div class="stage2" id="stage2"><p>Whatever you type lands here.</p></div>
     </div>
   </section>
 </main>

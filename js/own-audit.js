@@ -1,16 +1,5 @@
-// Audits a visitor's own homepage through /api/audit, then offers to send me the list.
-// Everything from the server is shown as text, never as HTML.
-const el = (tag, cls, ...kids) => { const n = document.createElement(tag); if (cls) n.className = cls; n.append(...kids); return n; };
-
-async function ask(domain, step) {
-  let res;
-  try {
-    res = await fetch('/api/audit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ domain, step }) });
-  } catch { throw new Error('The audit could not be reached. Check your connection and try again.'); }
-  const data = await res.json().catch(() => null);
-  if (!res.ok || !data) throw new Error(data?.error ?? 'The audit is not available right now.');
-  return data;
-}
+// Page check: ten on-page checks on any homepage, through /api/audit.
+import { el, post, askMe } from './post.js';
 
 // how a failed check reads in the message to me
 const SHORT = {
@@ -18,48 +7,35 @@ const SHORT = {
   'Image descriptions': 'image alt text', 'Works on phones': 'mobile layout', 'Preferred address': 'canonical link', 'Readable text': 'text Google can read',
 };
 
-export function ownAudit({ form, input, log, title, again, stopDemo }) {
+export function ownAudit({ form, input, log }) {
   const button = form.querySelector('button');
   const add = (cls, ...kids) => { const li = el('li', cls, ...kids); log.append(li); return li; };
-  const busy = (on) => { button.disabled = again.disabled = on; button.textContent = on ? 'Auditing' : 'Audit it'; };
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const typed = input.value.trim();
-    if (!typed) { input.focus(); return; }
-    stopDemo(); busy(true);
-    title.textContent = 'Auditing your site';
-    log.replaceChildren();
-    add('you', `Audit ${typed}`);
-    add('call', el('code', '', `scrape_on_page_seo("${typed}")`));
+    if (!input.value.trim()) { input.focus(); return; }
+    button.disabled = true; button.textContent = 'Checking';
+    log.replaceChildren(el('li', 'idle busy', 'Reading the homepage'));
     try {
-      const page = await ask(typed, 'page');
+      const page = await post('/api/audit', { domain: input.value, step: 'page' });
       const failed = page.checks.filter((c) => !c.ok);
-      add('got', el('code', '', page.title ? `title: "${page.title}"` : 'title: none'));
+      log.replaceChildren();
+      add('', el('p', 'score', el('b', '', `${page.checks.length - failed.length}/${page.checks.length}`), el('span', '', failed.length ? `checks pass on ${page.domain}.` : `Every check passes on ${page.domain}. Nice work.`)));
       for (const c of [...failed, ...page.checks.filter((x) => x.ok)]) add(`check${c.ok ? '' : ' fix'}`, el('b', '', c.ok ? 'Pass' : 'Fix'), c.name, el('span', '', c.note));
+      const after = add('', el('p', 'after', el('span', 'busy', 'Asking Google for the mobile speed score'))).firstChild;
 
-      add('call', el('code', '', `check_seo_score("${page.domain}")`));
-      const wait = add('got', el('code', '', 'Asking Google PageSpeed. This can take half a minute.'));
-      const [speed, tips] = await Promise.all([ask(page.domain, 'speed').catch((err) => ({ note: err.message })), ask(page.domain, 'advice').catch(() => ({}))]);
-      wait.replaceChildren(el('code', '', speed.note ?? `mobile speed: ${speed.score} out of 100${speed.lcp ? `, main content in ${speed.lcp}` : ''}`));
-
-      const slow = speed.score < 50;
-      const todo = [...failed.map((c) => SHORT[c.name] ?? c.name.toLowerCase()), ...(slow ? ['mobile speed'] : [])];
-      const reply = add('reply', el('p', '', failed.length ? `${page.checks.length - failed.length} of ${page.checks.length} checks pass.` : `All ${page.checks.length} checks pass. Nice work.`));
-      tips.advice?.forEach((t) => reply.append(el('p', '', t)));
-      if (todo.length) {
-        const link = el('a', '', 'Ask me to fix these'); link.href = '#contact';
-        link.addEventListener('click', () => {
-          document.getElementById('w3').checked = true;
-          const box = document.getElementById('details');
-          box.value = `I ran your audit on ${page.domain}. To fix: ${todo.join(', ')}.`;
-          box.dispatchEvent(new Event('input', { bubbles: true }));
-        });
-        reply.append(el('p', '', link));
-      }
+      const [speed, tips] = await Promise.all([
+        post('/api/audit', { domain: page.domain, step: 'speed' }).catch((err) => ({ note: err.message })),
+        failed.length ? post('/api/audit', { domain: page.domain, step: 'advice' }).catch(() => ({})) : {},
+      ]);
+      const todo = [...failed.map((c) => SHORT[c.name] ?? c.name.toLowerCase()), ...(speed.score < 50 ? ['mobile speed'] : [])];
+      after.replaceChildren();
+      if (todo.length) after.append(askMe('Ask me to fix these', `I ran your page check on ${page.domain}. To fix: ${todo.join(', ')}.`));
+      after.append(el('span', '', speed.note ?? `Mobile speed: ${speed.score} out of 100${speed.lcp ? `, main content in ${speed.lcp}` : ''}.`));
+      tips.advice?.forEach((t) => after.before(el('p', '', t)));
     } catch (err) {
-      add('oops', err.message);
+      log.replaceChildren(el('li', 'oops', err.message));
     }
-    busy(false);
+    button.disabled = false; button.textContent = 'Check the page';
   });
 }

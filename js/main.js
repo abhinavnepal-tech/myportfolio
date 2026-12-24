@@ -1,12 +1,13 @@
-import { agentDemo } from './agent-demo.js';
+import { gapTool, tabs } from './gap-tool.js';
 import { ownAudit } from './own-audit.js';
-import { TodoApp } from './todo.js';
+import { shopDemo } from './shop-demo.js';
 import { googlebotView } from './googlebot.js';
 
 const $ = (id) => document.getElementById(id);
-const todo = new TodoApp($('todo-app'));
-const demo = agentDemo($('log'), $('rerun'));
-ownAudit({ form: $('own'), input: $('own-site'), log: $('log'), title: $('log-title'), again: $('rerun'), stopDemo: demo.stop });
+gapTool({ form: $('gap-form'), mine: $('gap-mine'), theirs: $('gap-theirs'), out: $('gap-out') });
+ownAudit({ form: $('own'), input: $('own-site'), log: $('log') });
+tabs(document.querySelector('.tabs'));
+shopDemo({ form: $('shop-form'), shelf: $('shelf') });
 
 // ---- the clay guy -------------------------------------------------------------
 const stage = $('stage'), stage2 = $('stage2'), button = $('break'), hint = $('hint');
@@ -17,7 +18,6 @@ function onState(state, script) {
   if (state === 'broken') {
     button.textContent = 'Rebuild me';
     hint.textContent = 'Nice. Push the pieces around with your cursor.';
-    todo.did('break');
   } else if (state === 'rebuild') {
     button.textContent = 'Rebuilding';
   } else {
@@ -67,6 +67,7 @@ watch.observe(stage); watch.observe(stage2);
 function failed(err) {
   console.warn('3D is not available here, so the picture stays.', err);
   button.hidden = true; hint.hidden = true;
+  document.documentElement.classList.add('flat');
 }
 function hit() {
   if (clay) { clay.toggle(); return; }
@@ -75,7 +76,7 @@ function hit() {
 button.addEventListener('click', hit);
 $('poster').addEventListener('click', hit);
 
-googlebotView({ onChange(on) { bot = on; place(); if (on) todo.did('bot'); } });
+googlebotView({ onChange(on) { bot = on; place(); } });
 
 // ---- experience bars, drawn to scale from July 2025 to today --------------------
 {
@@ -100,7 +101,15 @@ googlebotView({ onChange(on) { bot = on; place(); if (on) todo.did('bot'); } });
   form.addEventListener('input', write);
   form.addEventListener('submit', (e) => e.preventDefault());
   write();
-  for (const a of [wa, mail]) a.addEventListener('click', () => todo.did('message'));
+  for (const a of [wa, mail]) a.addEventListener('click', () => clay?.cheer());
+  // what they type falls as clay letters
+  let was = '';
+  $('details').addEventListener('input', (e) => {
+    const now = e.target.value;
+    if (now.length > was.length) clay?.type(now.slice(was.length - now.length)); else if (now.length < was.length) clay?.untype(was.length - now.length);
+    was = now;
+  });
+  for (const q of form.querySelectorAll('[type=radio]')) q.addEventListener('change', () => clay?.type(q.value.replace(/^(an?|my) /, '')));
   const clock = () => { $('ktm').textContent = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kathmandu', hour: 'numeric', minute: '2-digit' }).format(new Date()); };
   clock(); setInterval(clock, 20000);
 }
