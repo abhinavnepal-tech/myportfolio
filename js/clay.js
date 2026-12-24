@@ -345,16 +345,8 @@ export function createClay({ onState = () => {} } = {}) {
     broom.position.y = -20;
     state = 'rebuild'; since = 0; fit(); say('rebuild');
   }
-  // the opening: everything drops in and assembles
-  function dropIn() {
-    pieces.forEach((p) => {
-      p.from.set((rnd() - 0.5) * walls.x * 1.8, 7 + rnd() * 6, (rnd() - 0.5) * 3);
-      p.fromQ.setFromEuler(new THREE.Euler(rnd() * 6, rnd() * 6, rnd() * 6));
-    });
-    state = 'rebuild'; since = 0;
-  }
-
   // ---- per-frame ----------------------------------------------------------------------------
+  let hop = 9, tier = 0, frames = 0, slow = 0, touched = 0;
   let state = 'whole', since = 0, dirty = true, clock = 0, visible = true, blinkAt = 2, hover = 0, squash = 0;
   const aim = { x: 0.25, y: 0, cx: 0.25, cy: 0 }, ray = new THREE.Raycaster(), ndc = new THREE.Vector2(9, 9);
   const headPos = V(0, 0, 0), headQ = new THREE.Quaternion(), e = new THREE.Euler(), mat4 = new THREE.Matrix4(), sc = V(1, 1, 1), tmp = V(0, 0, 0), tq = new THREE.Quaternion();
@@ -365,6 +357,11 @@ export function createClay({ onState = () => {} } = {}) {
     else if (p.on === 'body') { pos.copy(p.local); pos.x += bustX; pos.y += squash * 0.5; q.copy(p.localQ); }
     else { pos.copy(p.local); q.copy(p.localQ); }
   }
+  // the wave he does when the live version takes over from the picture
+  const jump = (p) => {
+    const i = p.name === 'letter' ? letters.indexOf(p) + (letters.indexOf(p) >= SETS[script][0].length) : SETS[script][0].length;
+    return Math.sin(clamp((hop - i * 0.07) / 0.5, 0, 1) * Math.PI) * 0.5;
+  };
   function settle() { poseHead(0); pieces.forEach((p) => home(p, p.pos, p.q)); }
   function poseHead(dt) {
     const s = calm.matches ? 1 : 1 - Math.exp(-dt * 6);
@@ -400,7 +397,8 @@ export function createClay({ onState = () => {} } = {}) {
     clock += dt; since += dt;
     if (state === 'whole') {
       poseHead(dt);
-      pieces.forEach((p) => home(p, p.pos, p.q));
+      hop += dt;
+      pieces.forEach((p) => { home(p, p.pos, p.q); if (hop < 1.4) p.pos.y += jump(p); });
       brows.forEach((b) => { b.pos.add(tmp.set(0, hover * 0.09 * K, 0).applyQuaternion(headQ)); });
     } else if (state === 'broken') {
       // pieces start out overlapping, so give them a moment to fly apart before they collide
@@ -433,9 +431,16 @@ export function createClay({ onState = () => {} } = {}) {
   let last = 0;
   function loop(now) {
     requestAnimationFrame(loop);
-    const dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
-    if (!visible || document.hidden) return;
+    const raw = (now - last) / 1000 || 0, dt = Math.min(0.05, raw); last = now;
+    if (!visible || document.hidden) { frames = slow = 0; return; }
     if (calm.matches && !dirty) return;
+    // slow device: first draw fewer pixels, then stand still unless there is something to show
+    if (tier < 2 && ++frames > 5) {
+      if (raw > 0.042) slow++;
+      if (frames >= 22) { if (slow > 10) { tier++; if (tier === 1) { renderer.setPixelRatio(1); key.shadow.mapSize.set(1024, 1024); key.shadow.map?.dispose(); key.shadow.map = null; fit(); } } frames = slow = 0; }
+    }
+    touched += raw;
+    if (tier === 2 && state === 'whole' && hop > 1.4 && touched > 1) return;
     dirty = false;
     step(dt); draw();
   }
@@ -454,7 +459,7 @@ export function createClay({ onState = () => {} } = {}) {
     if (ev.target === canvas && state === 'whole' && ev.pointerType !== 'touch') {
       const on = !!hit(); hover = on ? 1 : 0; canvas.style.cursor = on ? 'pointer' : '';
     } else hover = 0;
-    dirty = true;
+    dirty = true; touched = 0;
   }, { passive: true });
   canvas.addEventListener('click', (ev) => {
     const r = canvas.getBoundingClientRect();
@@ -473,7 +478,7 @@ export function createClay({ onState = () => {} } = {}) {
     dirty = true;
   }
   return {
-    canvas, mount, smash, rebuild, dropIn: () => { if (!calm.matches) dropIn(); },
+    canvas, mount, smash, rebuild, hello: () => { if (!calm.matches) hop = 0; },
     toggle: () => (state === 'broken' ? rebuild() : smash()),
     setVisible: (v) => { visible = v; dirty = true; },
     start: () => { requestAnimationFrame(loop); },

@@ -44,7 +44,7 @@ export function googlebotView({ onChange = () => {} } = {}) {
     box.hidden = !on;
     human.media = on ? 'not all' : 'all'; bot.media = on ? 'all' : 'not all';
     document.querySelectorAll('.alt').forEach((n) => n.remove());
-    if (on) document.querySelectorAll('main img').forEach((i) => i.after(el('span', 'alt', i.alt)));
+    if (on) document.querySelectorAll('main img').forEach((i) => (i.closest('picture') ?? i).after(el('span', 'alt', i.alt)));
     asHuman.setAttribute('aria-pressed', !on); asBot.setAttribute('aria-pressed', on);
     scrollTo({ top: on ? 0 : y, behavior: 'instant' });
     onChange(on);

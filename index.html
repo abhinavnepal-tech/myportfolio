@@ -73,9 +73,12 @@
 
 <main id="top">
   <section class="hero">
-    <div class="stage" id="stage">
-      <img class="poster" src="img/hero.webp" width="1440" height="406" loading="lazy" alt="Clay 3D portrait of Abhinav Nepal, with curly black hair, a moustache and a goatee, standing as the letter i in his own name">
-    </div>
+    <!-- The picture shows first. The live 3D takes its place when the visitor moves, touches or scrolls. -->
+    <picture>
+      <source media="(max-aspect-ratio: 19/20)" srcset="img/hero-tall.webp" width="900" height="929">
+      <img class="poster" id="poster" src="img/hero-wide.webp" width="1920" height="559" fetchpriority="high" alt="Clay 3D portrait of Abhinav Nepal, with curly black hair, a moustache and a goatee, standing as the letter i in his own name">
+    </picture>
+    <div class="stage" id="stage"></div>
     <div class="hero-text">
       <h1>Abhinav Nepal builds websites, breaks them on purpose, and gets them found on Google.</h1>
       <div class="hero-side">
