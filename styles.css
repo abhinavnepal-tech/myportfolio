@@ -69,6 +69,19 @@ article { padding: clamp(64px, 9vw, 132px) var(--pad); }
 .log .got { color: #cfc3b1; padding-left: 14px; border-left: 2px solid #4b3d35; }
 .log .reply { background: #2a211c; border-radius: 4px 18px 18px 18px; padding: 14px 18px 12px; }
 .log .reply p + p { margin-top: 8px; }
+.log .check { display: grid; grid-template-columns: 46px minmax(0, 1fr); gap: 2px 10px; line-height: 1.35; }
+.log .check b { color: #9fe0b0; font-weight: 650; } .log .check.fix b { color: #ffb08a; }
+.log .check span { grid-column: 2; color: #cfc3b1; font-size: 15px; }
+.log .oops { color: #ffb08a; }
+.log a { font-weight: 650; }
+.own { margin-top: 18px; padding-top: 16px; border-top: 1px solid #4b3d35; }
+.own label { font-weight: 600; font-size: 18px; }
+.own div { display: flex; gap: 10px; margin-top: 8px; }
+.own input { flex: 1; height: 50px; padding: 4px 16px 0; border: 2px solid #7a675b; border-radius: 14px; background: #2a211c; color: #fff; }
+.own input::placeholder { color: #b5a794; opacity: 1; }
+.console .own button { height: 50px; border-radius: 14px; background: var(--hot); color: var(--hair); white-space: nowrap; }
+.console .own button:hover { background: #ff824c; }
+.console button:disabled { opacity: .55; cursor: default; }
 .fine { margin-top: 16px; font-size: 14px; line-height: 1.4; color: #b5a794; }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
 

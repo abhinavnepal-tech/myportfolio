@@ -95,14 +95,18 @@
       <div class="pair">
         <div class="say">
           <h3>An SEO agent that audits websites</h3>
-          <p>Give it a domain and a language model decides which tool to use: a scraper that reads titles, H1s and meta descriptions, Google PageSpeed for the mobile score, or a small ChromaDB knowledge base of fixes. It remembers the chat, so you can ask follow-ups.</p>
+          <p>Try it on your own site. Give it a domain and a language model decides which tool to use: a scraper that reads titles, H1s and meta descriptions, Google PageSpeed for the mobile score, or a small ChromaDB knowledge base of fixes. It remembers the chat, so you can ask follow-ups.</p>
           <p class="tech">Python, FastAPI, ChromaDB, OpenAI tool calling</p>
           <p class="go"><a href="https://github.com/abhinavnepal-tech/learning-llms-and-api">Read the agent's code</a></p>
         </div>
         <div class="console" id="console">
-          <div class="bar"><span>Auditing this page</span><button type="button" id="rerun">Run again</button></div>
-          <ol class="log" id="log"></ol>
-          <p class="fine">A browser-side replay of the agent's loop. The tags and load time are read live from this page. The full agent runs on a server.</p>
+          <div class="bar"><span id="log-title">Auditing this page</span><button type="button" id="rerun">Run again</button></div>
+          <ol class="log" id="log" aria-live="polite"></ol>
+          <form class="own" id="own">
+            <label for="own-site">Now try your own website</label>
+            <div><input id="own-site" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="example.com" maxlength="200"><button type="submit">Audit it</button></div>
+          </form>
+          <p class="fine">The first run is a replay on this page. Yours is a real audit. It reads only the public homepage.</p>
         </div>
       </div>
     </article>

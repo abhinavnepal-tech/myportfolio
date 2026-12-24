@@ -34,6 +34,7 @@ export function agentDemo(log, again) {
       await wait(cls === 'call' ? 750 : 420);
     }
   }
-  again.addEventListener('click', play);
+  again.addEventListener('click', () => { document.getElementById('log-title').textContent = 'Auditing this page'; play(); });
   new IntersectionObserver((e, o) => { if (e[0].isIntersecting) { o.disconnect(); play(); } }, { threshold: 0.3 }).observe(log);
+  return { stop() { run++; } };
 }

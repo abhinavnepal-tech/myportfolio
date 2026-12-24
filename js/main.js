@@ -1,10 +1,12 @@
 import { agentDemo } from './agent-demo.js';
+import { ownAudit } from './own-audit.js';
 import { TodoApp } from './todo.js';
 import { googlebotView } from './googlebot.js';
 
 const $ = (id) => document.getElementById(id);
 const todo = new TodoApp($('todo-app'));
-agentDemo($('log'), $('rerun'));
+const demo = agentDemo($('log'), $('rerun'));
+ownAudit({ form: $('own'), input: $('own-site'), log: $('log'), title: $('log-title'), again: $('rerun'), stopDemo: demo.stop });
 
 // ---- the clay guy -------------------------------------------------------------
 const stage = $('stage'), stage2 = $('stage2'), button = $('break'), hint = $('hint');
