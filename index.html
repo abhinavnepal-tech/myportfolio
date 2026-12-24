@@ -1,195 +1,278 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Abhinav Nepal | Web Developer</title>
-<meta name="description" content="Self-taught full stack developer and SEO specialist building fast, responsive websites that work.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232b3dff'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='18' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abhinav Nepal | Full-stack developer and SEO, Kathmandu</title>
+<meta name="description" content="Abhinav Nepal is a full-stack developer in Kathmandu who builds websites, online stores and AI tools, then gets them found on Google. See his work and say hi.">
+<link rel="canonical" href="https://www.abhinavnepal.com.np/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Abhinav Nepal, full-stack developer and SEO">
+<meta property="og:description" content="He builds websites, breaks them on purpose, and gets them found on Google. You can break this one.">
+<meta property="og:url" content="https://www.abhinavnepal.com.np/">
+<meta property="og:image" content="https://www.abhinavnepal.com.np/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2a3bf5">
+<link rel="icon" href="img/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-<script>
-  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,300..800&family=Modak&display=swap">
+<link rel="stylesheet" href="styles.css" id="human-css">
+<link rel="stylesheet" href="googlebot.css" id="bot-css" media="not all">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+  "cannon-es": "https://cdn.jsdelivr.net/npm/cannon-es@0.20.0/dist/cannon-es.js"
+} }
 </script>
-<script defer src="/_vercel/insights/script.js"></script>
+<script type="application/ld+json" id="schema">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": "https://www.abhinavnepal.com.np/#page",
+      "url": "https://www.abhinavnepal.com.np/",
+      "name": "Abhinav Nepal | Full-stack developer and SEO, Kathmandu",
+      "inLanguage": "en",
+      "mainEntity": { "@id": "https://www.abhinavnepal.com.np/#abhinav" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://www.abhinavnepal.com.np/#abhinav",
+      "name": "Abhinav Nepal",
+      "alternateName": "अभिनव नेपाल",
+      "url": "https://www.abhinavnepal.com.np/",
+      "image": "https://www.abhinavnepal.com.np/img/og.jpg",
+      "email": "mailto:abhinavnepal7@gmail.com",
+      "jobTitle": ["Full-stack developer", "SEO intern"],
+      "worksFor": { "@type": "Organization", "name": "One Percent Digital", "url": "https://op.digital/" },
+      "alumniOf": { "@type": "EducationalOrganization", "name": "Global College International" },
+      "address": { "@type": "PostalAddress", "addressLocality": "Kathmandu", "addressCountry": "NP" },
+      "knowsAbout": ["Search engine optimization", "Competitor analysis", "Content gap analysis", "Web development", "Python", "Flask", "FastAPI", "JavaScript", "React", "Node.js", "LLM tool calling"],
+      "sameAs": ["https://github.com/abhinavnepal-tech", "https://www.linkedin.com/in/abhinav-nepal-0206a7366"]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
-<header class="bar">
-  <div class="wrap bar-in">
-    <a class="brand" href="#top">Abhinav Nepal</a>
-    <nav aria-label="Sections">
-      <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-      <a class="btn solid sm" href="hey.pdf" target="_blank" rel="noopener">View resume</a>
-    </nav>
-  </div>
+<!-- Shown only in Googlebot view. Filled in by js/googlebot.js from the live page. -->
+<section id="bot" hidden aria-label="Googlebot view"></section>
+
+<header class="top">
+  <a class="me" href="#top">Abhinav Nepal</a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
 <main id="top">
-  <section class="hero wrap">
-    <div>
-      <h1>Abhinav Nepal</h1>
-      <p class="lede">I'm a full-stack dev who spends way too much time breaking my own code just to see how it works. Reliable backends, managing databases, and shipping code to production.</p>
-      <p class="actions">
-        <a class="btn solid" href="#work">See my work</a>
-        <a class="btn" href="#contact">Get in touch</a>
-      </p>
-      <ul class="socials">
-        <li><a href="https://github.com/abhinavnepal-tech?tab=repositories" target="_blank" rel="noopener" style="--ic:#30363d">
-          <span class="ico"><i class="fa-brands fa-github"></i></span>
-          <span class="txt"><b>GitHub</b><small>abhinavnepal-tech</small></span></a></li>
-        <li><a href="https://www.linkedin.com/in/abhinav-nepal-0206a7366" target="_blank" rel="noopener" style="--ic:#0a66c2">
-          <span class="ico"><i class="fa-brands fa-linkedin-in"></i></span>
-          <span class="txt"><b>LinkedIn</b><small>abhinav-nepal</small></span></a></li>
-        <li><a href="https://wa.me/9779768535232?text=Hey%20Abhinav" target="_blank" rel="noopener" style="--ic:#25d366">
-          <span class="ico"><i class="fa-brands fa-whatsapp"></i></span>
-          <span class="txt"><b>WhatsApp</b><small>Message me</small></span></a></li>
-        <li><a href="mailto:abhinavnepal7@gmail.com" style="--ic:#2b3dff">
-          <span class="ico"><i class="fa-solid fa-envelope"></i></span>
-          <span class="txt"><b>Email</b><small>abhinavnepal7@gmail.com</small></span></a></li>
-      </ul>
+  <section class="hero">
+    <div class="stage" id="stage">
+      <img class="poster" src="img/hero.webp" width="1440" height="406" loading="lazy" alt="Clay 3D portrait of Abhinav Nepal, with curly black hair, a moustache and a goatee, standing as the letter i in his own name">
     </div>
-
-    <aside class="profile" aria-label="At a glance">
-      <div class="who">
-        <div class="av" id="av3d" role="img" aria-label="3D illustration of Abhinav Nepal"></div>
-        <div><strong>Abhinav Nepal</strong><span>Full stack developer</span></div>
+    <div class="hero-text">
+      <h1>Abhinav Nepal builds websites, breaks them on purpose, and gets them found on Google.</h1>
+      <div class="hero-side">
+        <p>Full-stack developer in Kathmandu, now doing SEO at <a href="https://op.digital/">One Percent Digital</a>. Open for freelance work.</p>
+        <div class="acts">
+          <button class="btn hot" id="break" type="button">Break me</button>
+          <a class="btn line" href="#work">See my work</a>
+        </div>
+        <p class="hint" id="hint" aria-live="polite">Or click him. Go on, he can take it.</p>
       </div>
-      <dl>  
-        <dt>Stack</dt><dd>HTML, CSS, JavaScript, Python, PostgreSQL, TypeScript, Flask, React, MongoDB, Node.js, Express.js</dd>
-        <dt>Tools</dt><dd>Git, Vercel, Cloudflare, alwaysdata, pythonanywhere, supabase</dd>
-        <dt>Status</dt><dd>Available for freelance work</dd>
-      </dl>
-      <a class="btn solid wide" href="hey.pdf" download>Download resume</a>
-    </aside>
-  </section>
-
-  <section class="wrap sec" id="work">
-    <h2 class="sh">Selected work</h2>
-    <div class="grid">
-      <a class="proj" style="--c:#1f6f5c" href="https://winsomelifesciences.com" target="_blank" rel="noopener">
-        <div class="shot"><div class="chrome"><i></i><i></i><i></i><span>winsomelifesciences.com</span></div><div class="page"><b>Skincare brand</b><u></u><u></u></div></div>
-        <div class="pbody"><h3>Skincare Brand Site</h3>
-          <p>Fully responsive site built with HTML, CSS and JavaScript, SEO optimized and connected to Google Search Console. Designed for conversion as much as looks</p>
-          <span class="go">Visit site</span></div>
-      </a>
-      <a class="proj" style="--c:#3a3fd1" href="https://to-do-list-abhinav-nepals-projects.vercel.app" target="_blank" rel="noopener">
-        <div class="shot"><div class="chrome"><i></i><i></i><i></i><span>to-do-list site</span></div><div class="page"><b>To-Do List</b><u></u><u></u></div></div>
-        <div class="pbody"><h3>To-Do List</h3>
-          <p>A lightweight task manager built with HTML, CSS and JavaScript. Add, complete, delete and filter tasks, and progress saves locally so your list survives a refresh</p>
-          <span class="go">Visit site</span></div>
-      </a>
-      <a class="proj" style="--c:#b8532a" href="https://abhinav.alwaysdata.net" target="_blank" rel="noopener">
-        <div class="shot"><div class="chrome"><i></i><i></i><i></i><span>Hardware Store</span></div><div class="page"><b>Hardware store</b><u></u><u></u></div></div>
-        <div class="pbody"><h3>Hardware Site</h3>
-          <p>A enterprise-level site with fully functioning CRUD features. Python, Flask and SQLAlchemy. Pushed to github and deployed through alwaysdata</p>
-          <span class="go">Visit site</span></div>
-      </a>
     </div>
   </section>
 
-  <section class="wrap sec two" id="about">
-    <div>
-      <h2 class="sh">About</h2>
-      <p class="copy">Full-stack developer specializing in the MERN stack, TypeScript, Python, and Flask, with hands-on experience using MongoDB and SQLAlchemy for database design</p>
-      <p class="copy dim">I like to break my own code to see how far it can go. I rely heavily on documentation, trial-and-error, and real-world execution to build a stronger foundation for my codes</p>
-    </div>
-    <div>
-      <h2 class="sh">Skills</h2>
-      <div class="cols">
-        <div>
-  <h3>Frontend</h3>
-  <ul>
-    <li>HTML & CSS</li>
-    <li>JavaScript</li>
-    <li>TypeScript</li>
-    <li>React</li>
-  </ul>
-</div>
-
-<div>
-  <h3>Backend</h3>
-  <ul>
-    <li>Node.js & Express (MERN Stack)</li>
-    <li>Python & Flask</li>
-    <li>MongoDB</li>
-    <li>SQLAlchemy</li>
-  </ul>
-</div>
-
-<div>
-  <h3>Shipping & Hosting</h3>
-  <ul>
-    <li>Git & GitHub</li>
-    <li>Vercel</li>
-    <li>Cloudflare</li>
-    <li>PythonAnywhere</li>
-    <li>AlwaysData</li>
-    <li>Render & Neon</li>
-  </ul>
-</div>
+  <section class="work" id="work" aria-labelledby="work-h">
+    <article class="agent">
+      <h2 id="work-h">Work</h2>
+      <div class="pair">
+        <div class="say">
+          <h3>An SEO agent that audits websites</h3>
+          <p>Give it a domain and a language model decides which tool to use: a scraper that reads titles, H1s and meta descriptions, Google PageSpeed for the mobile score, or a small ChromaDB knowledge base of fixes. It remembers the chat, so you can ask follow-ups.</p>
+          <p class="tech">Python, FastAPI, ChromaDB, OpenAI tool calling</p>
+          <p class="go"><a href="https://github.com/abhinavnepal-tech/learning-llms-and-api">Read the agent's code</a></p>
+        </div>
+        <div class="console" id="console">
+          <div class="bar"><span>Auditing this page</span><button type="button" id="rerun">Run again</button></div>
+          <ol class="log" id="log"></ol>
+          <p class="fine">A browser-side replay of the agent's loop. The tags and load time are read live from this page. The full agent runs on a server.</p>
+        </div>
       </div>
-      <p class="note">Not proud of it tho😛still much more to learn!</p>
-    </div>
+    </article>
+
+    <article class="store">
+      <div class="shots">
+        <img class="big" src="img/hardware-store.webp" width="1279" height="710" loading="lazy" alt="Home and Finishing hardware store homepage with the headline Built tough, forged to last">
+        <img class="over" src="img/hardware-admin.webp" width="940" height="815" loading="lazy" alt="Catalog admin form with fields for SKU, price, name, category and product image">
+      </div>
+      <div class="say">
+        <h3>A hardware store the owner can run</h3>
+        <p>A storefront for Home and Finishing in Bhaktapur, with an admin panel behind a login. The owner fills in a name, price and photo, and the product appears in the catalogue straight away. Nobody has to call a developer to list a drill.</p>
+        <p class="tech">Python, Flask, SQLAlchemy, hosted on alwaysdata</p>
+        <p class="go"><a href="https://abhinav.alwaysdata.net/">Visit the store</a> <a href="https://github.com/abhinavnepal-tech/hardware-site-with-admin-page">Read the store's code</a></p>
+      </div>
+    </article>
+
+    <article class="skin">
+      <div class="say">
+        <h3>A website for a skincare brand</h3>
+        <p>Winsome Lifesciences sells face care in Kathmandu. I built them a responsive site with a product page you can search and filter, wrote the on-page SEO, and connected it to Google Search Console.</p>
+        <p class="tech">HTML, CSS, JavaScript, on-page SEO</p>
+        <!-- When winsomelifesciences.com is renewed, point this link at https://www.winsomelifesciences.com/ -->
+        <p class="go"><a href="https://facecare-site.vercel.app/">Visit Winsome</a> <a href="https://github.com/abhinavnepal-tech/facecare-site">Read the site's code</a></p>
+      </div>
+      <div class="shots">
+        <img class="big" src="img/winsome-home.webp" width="1280" height="760" loading="lazy" alt="Winsome Lifesciences homepage with the headline Glow naturally with Winsome Lifesciences">
+        <img class="over" src="img/winsome-products.webp" width="1280" height="800" loading="lazy" alt="Winsome products page with a search box and filters for sunscreen, moisturizer, facewash, creams and oils">
+      </div>
+    </article>
+
+    <article class="todo">
+      <div class="pair">
+        <div class="say">
+          <h3>A to-do list you can use right here</h3>
+          <p>The same app, running in this page. Add a task, tick it off, filter the list. It saves in your browser, so it survives a refresh. I've started you off with three, and they tick themselves when you do them.</p>
+          <p class="tech">Plain JavaScript, no framework</p>
+          <p class="go"><a href="https://github.com/abhinavnepal-tech/to-do-list">Read the app's code</a></p>
+        </div>
+        <div class="app" id="todo-app">
+          <form id="todo-form">
+            <label for="task-input">What needs to be done?</label>
+            <div class="row"><input id="task-input" type="text" maxlength="100" autocomplete="off"><button type="submit">Add</button></div>
+          </form>
+          <div class="filters" role="group" aria-label="Filter tasks">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="active" aria-pressed="false">Active</button>
+            <button type="button" data-filter="completed" aria-pressed="false">Completed</button>
+          </div>
+          <ul id="todo-list"></ul>
+        </div>
+      </div>
+    </article>
   </section>
 
-  <section class="wrap sec" id="contact">
-    <div class="cta">
-      <h2 class="big">Let's build something great</h2>
-      <p>Tell me about your project. I reply to every message, and would love to be a part of bringing your ideas to life.</p>
-      <a class="mail" href="mailto:abhinavnepal7@gmail.com">abhinavnepal7@gmail.com</a>
-      <ul class="links">
-        
-<li>
-  <a href="https://wa.me/9779768535232?text=Hey%20Abhinav"
-     target="_blank" rel="noopener">
-    <i class="fa-brands fa-whatsapp"></i> WhatsApp
-  </a>
-</li>
+  <section class="exp" id="experience" aria-labelledby="exp-h">
+    <h2 id="exp-h">Experience</h2>
+    <ol class="jobs" id="timeline">
+      <li class="now" data-from="2026-11">
+        <div class="bar"></div>
+        <div class="what"><h3>One Percent Digital</h3><p class="role">SEO intern, November 2026 to now</p><p>Competitor analysis, content gap analysis and other technical SEO work, at an <a href="https://op.digital/">agency</a> that gets businesses found on Google and in AI search.</p></div>
+      </li>
+      <li data-from="2026-04" data-to="2026-10">
+        <div class="bar"></div>
+        <div class="what"><h3>DeployIT</h3><p class="role">Assistant developer, April to October 2026</p><p>Built features, routing and database work on the MERN stack, and hunted down bugs.</p></div>
+      </li>
+      <li data-from="2025-07" data-to="2026-02">
+        <div class="bar"></div>
+        <div class="what"><h3>Veltrix</h3><p class="role">Intern, July 2025 to February 2026</p><p>Built and tested backend features and REST APIs with Python and Flask, and kept the responsive pages up to date.</p></div>
+      </li>
+    </ol>
+    <p class="learn">I'm self-taught. I learn from documentation, from trial and error, and from breaking my own code to see how far it can go. Before all this I did my A Levels at Global College International, 2023 to 2025.</p>
+  </section>
 
-<li>
-  <a href="tel:+9779768535232">
-    <i class="fa-solid fa-phone"></i> +977-9768535232
-  </a>
-</li>
+  <section class="skills" id="skills" aria-labelledby="skills-h">
+    <div class="skills-head">
+      <h2 id="skills-h">Skills</h2>
+      <p>Each one with where I've used it. Still much more to learn.</p>
+    </div>
+    <div class="cols">
+      <div>
+        <h3>Front end</h3>
+        <dl>
+          <dt>HTML and CSS</dt><dd>Everything on this page</dd>
+          <dt>JavaScript</dt><dd>To-do list, Winsome, hardware store</dd>
+          <dt>React</dt><dd>DeployIT</dd>
+          <dt>Three.js</dt><dd>The clay guy up top</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>Back end</h3>
+        <dl>
+          <dt>Python and Flask</dt><dd>Hardware store, Veltrix</dd>
+          <dt>FastAPI</dt><dd>SEO agent</dd>
+          <dt>SQLAlchemy</dt><dd>Hardware store</dd>
+          <dt>Node, Express, MongoDB</dt><dd>DeployIT</dd>
+          <dt>REST APIs</dt><dd>Veltrix, hardware store</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>SEO and AI</h3>
+        <dl>
+          <dt>Competitor analysis</dt><dd>One Percent Digital</dd>
+          <dt>Content gap analysis</dt><dd>One Percent Digital</dd>
+          <dt>On-page SEO</dt><dd>Winsome, this page</dd>
+          <dt>Search Console</dt><dd>Winsome, this page</dd>
+          <dt>Structured data</dt><dd>This page, check the Googlebot view</dd>
+          <dt>LLM tool calling</dt><dd>SEO agent</dd>
+          <dt>ChromaDB</dt><dd>SEO agent</dd>
+        </dl>
+      </div>
+      <div>
+        <h3>Shipping</h3>
+        <dl>
+          <dt>Git and GitHub</dt><dd>All of it</dd>
+          <dt>Vercel</dt><dd>This page, Winsome, to-do list</dd>
+          <dt>alwaysdata</dt><dd>Hardware store</dd>
+        </dl>
+      </div>
+    </div>
+    <p class="also">Also in the toolbox: TypeScript, PostgreSQL, Supabase, Cloudflare, PythonAnywhere, Render and Neon.</p>
+  </section>
 
-<li>
-  <a href="https://www.linkedin.com/in/abhinav-nepal-0206a7366"
-     target="_blank" rel="noopener">
-    <i class="fa-brands fa-linkedin"></i> LinkedIn
-  </a>
-</li>
-
-<li>
-  <a href="https://github.com/abhinavnepal-tech?tab=repositories"
-     target="_blank" rel="noopener">
-    <i class="fa-brands fa-github"></i> GitHub
-  </a>
-</li>
-
-<li>
-  <a href="hey.pdf" download>
-    <i class="fa-solid fa-file-pdf"></i> Resume
-  </a>
-</li>
-
-      </ul>
+  <section class="contact" id="contact" aria-labelledby="contact-h">
+    <div class="contact-in">
+      <div class="write">
+        <h2 id="contact-h">Say hi</h2>
+        <p class="lead">Tell me about your project. I reply to every message. It's <time id="ktm">day or night</time> in Kathmandu.</p>
+        <form id="msg-form">
+          <fieldset>
+            <legend>I need</legend>
+            <label><input type="radio" name="what" id="w1" value="a website" checked><span>a website</span></label>
+            <label><input type="radio" name="what" id="w2" value="an online store"><span>an online store</span></label>
+            <label><input type="radio" name="what" id="w3" value="SEO help"><span>SEO help</span></label>
+            <label><input type="radio" name="what" id="w4" value="an AI tool"><span>an AI tool</span></label>
+          </fieldset>
+          <fieldset>
+            <legend>for</legend>
+            <label><input type="radio" name="who" id="f1" value="my business" checked><span>my business</span></label>
+            <label><input type="radio" name="who" id="f2" value="a client"><span>a client</span></label>
+            <label><input type="radio" name="who" id="f3" value="a personal project"><span>a personal project</span></label>
+          </fieldset>
+          <label class="more" for="details">Anything else?</label>
+          <textarea id="details" rows="2" placeholder="Links, deadline, budget"></textarea>
+        </form>
+        <p class="send">
+          <a class="btn hot" id="send-wa" href="https://wa.me/9779768535232">Send on WhatsApp</a>
+          <a class="btn line" id="send-mail" href="mailto:abhinavnepal7@gmail.com">Send by email</a>
+        </p>
+        <ul class="links">
+          <li><a href="mailto:abhinavnepal7@gmail.com">abhinavnepal7@gmail.com</a></li>
+          <li><a href="tel:+9779768535232">+977 9768535232</a></li>
+          <li><a href="https://www.linkedin.com/in/abhinav-nepal-0206a7366">LinkedIn</a></li>
+          <li><a href="https://github.com/abhinavnepal-tech">GitHub</a></li>
+          <li><a href="https://www.abhinavnepal.com.np/hey.pdf">Résumé (PDF)</a></li>
+        </ul>
+      </div>
+      <div class="stage2" id="stage2"></div>
     </div>
   </section>
 </main>
 
-<footer class="foot wrap">
-  <span>© 2026 Abhinav Nepal</span>
-  <span>Written by ❤️ in HTML, CSS and JavaScript.</span>
-</footer>
+<footer><p>© 2026 Abhinav Nepal</p><p>If something here is broken, you probably clicked it.</p></footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="script.js"></script>
+<div class="switch" role="group" aria-label="View this page as">
+  <button type="button" id="as-human" aria-pressed="true">People</button>
+  <button type="button" id="as-bot" aria-pressed="false">Googlebot</button>
+</div>
+
+<script type="module" src="js/main.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

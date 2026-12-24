@@ -1,0 +1,21 @@
+# Abhinav Nepal
+
+> Full-stack developer in Kathmandu, Nepal, doing SEO at One Percent Digital. Open for freelance work: websites, online stores, SEO help and AI tools.
+
+Contact: abhinavnepal7@gmail.com, WhatsApp +977 9768535232
+
+## Work
+- [SEO agent](https://github.com/abhinavnepal-tech/learning-llms-and-api): an LLM with tools that audits a domain's tags and speed. Python, FastAPI, ChromaDB.
+- [Home and Finishing](https://abhinav.alwaysdata.net/): hardware store with an admin panel. Python, Flask, SQLAlchemy.
+- [Winsome Lifesciences](https://facecare-site.vercel.app/): skincare brand website with on-page SEO. HTML, CSS, JavaScript.
+- [To-do list](https://github.com/abhinavnepal-tech/to-do-list): plain JavaScript app.
+
+## Experience
+- One Percent Digital, SEO intern, November 2026 to now: competitor analysis, content gap analysis, technical SEO
+- DeployIT, assistant developer, April to October 2026
+- Veltrix, intern, July 2025 to February 2026
+
+## Profiles
+- [GitHub](https://github.com/abhinavnepal-tech)
+- [LinkedIn](https://www.linkedin.com/in/abhinav-nepal-0206a7366)
+- [Résumé](https://www.abhinavnepal.com.np/hey.pdf)
