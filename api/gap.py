@@ -35,7 +35,8 @@ page pages part per post posts really should so some such than that the their th
 under until up use used using very via want was way we were what when where which while who why will with within without
 you your html php htm aspx index amp vs versus ultimate guide complete tips ways things everything need know every here
 www en us uk blog blogs article articles news resource resources learn category lesson intro introduction overview faq faqs video videos
-webinar webinars archive archives download downloads list lists chapter example examples full step steps year years day days""".split())
+webinar webinars archive archives download downloads list lists chapter example examples full step steps year years day days
+recipe recipes""".split())
 BORING = re.compile(r"/(tag|tags|author|authors|page|feed|cart|checkout|login|signin|signup|register|account|wp-content|wp-json|search|privacy[\w-]*|terms[\w-]*|cookie[\w-]*|legal|contact[\w-]*|about[\w-]*|careers?|jobs?|sitemap[\w-]*|thank-you[\w-]*|unsubscribe|press|status)(/|$)", re.I)
 LOCALE = re.compile(r"^/(?!en(?:[-_/]|$))[a-z]{2}(?:[-_][a-z]{2,4})?(?:/|$)", re.I)
 
@@ -225,8 +226,8 @@ def compare(mine, theirs):
             break
         groups.append({"topic": label(p), "count": 1, "pages": [{"title": label(p), "url": u}]})
     return {
-        "mine": {"host": mine["host"], "pages": len(a), "source": mine["source"], "capped": mine.get("capped", False)},
-        "theirs": {"host": theirs["host"], "pages": len(b), "source": theirs["source"], "capped": theirs.get("capped", False)},
+        "mine": {"host": bare(mine["host"]), "pages": len(a), "source": mine["source"], "capped": mine.get("capped", False)},
+        "theirs": {"host": bare(theirs["host"]), "pages": len(b), "source": theirs["source"], "capped": theirs.get("capped", False)},
         "shared": shared, "gaps": len(gaps), "topics": sorted(groups, key=lambda g: -g["count"]),
     }
 

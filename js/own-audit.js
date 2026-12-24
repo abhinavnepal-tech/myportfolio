@@ -25,14 +25,15 @@ export function ownAudit({ form, input, log }) {
       const after = add('', el('p', 'after', el('span', 'busy', 'Asking Google for the mobile speed score'))).firstChild;
 
       const [speed, tips] = await Promise.all([
-        post('/api/audit', { domain: page.domain, step: 'speed' }).catch((err) => ({ note: err.message })),
+        post('/api/audit', { domain: page.domain, step: 'speed' }).catch(() => ({})),
         failed.length ? post('/api/audit', { domain: page.domain, step: 'advice' }).catch(() => ({})) : {},
       ]);
       const todo = [...failed.map((c) => SHORT[c.name] ?? c.name.toLowerCase()), ...(speed.score < 50 ? ['mobile speed'] : [])];
       after.replaceChildren();
       if (todo.length) after.append(askMe('Ask me to fix these', `I ran your page check on ${page.domain}. To fix: ${todo.join(', ')}.`));
-      after.append(el('span', '', speed.note ?? `Mobile speed: ${speed.score} out of 100${speed.lcp ? `, main content in ${speed.lcp}` : ''}.`));
-      tips.advice?.forEach((t) => after.before(el('p', '', t)));
+      if (speed.score != null) after.append(el('span', '', `Mobile speed: ${speed.score} out of 100${speed.lcp ? `, main content in ${speed.lcp}` : ''}.`));
+      if (!after.childNodes.length) after.remove();
+      tips.advice?.forEach((t) => log.append(el('li', '', t)));
     } catch (err) {
       log.replaceChildren(el('li', 'oops', err.message));
     }

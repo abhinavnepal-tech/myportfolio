@@ -5,10 +5,12 @@
 Contact: abhinavnepal7@gmail.com, WhatsApp +977 9768535232
 
 ## Work
-- [SEO agent](https://github.com/abhinavnepal-tech/learning-llms-and-api): an LLM with tools that audits a domain's tags and speed. Python, FastAPI, ChromaDB.
+- [Content gap finder](https://www.abhinavnepal.com.np/#work): compares two sites' sitemaps and lists topics only the competitor covers. Python, TF-IDF, cosine similarity.
+- Page check, same place: ten on-page SEO checks on any homepage.
 - [Home and Finishing](https://abhinav.alwaysdata.net/): hardware store with an admin panel. Python, Flask, SQLAlchemy.
 - [Winsome Lifesciences](https://facecare-site.vercel.app/): skincare brand website with on-page SEO. HTML, CSS, JavaScript.
-- [To-do list](https://github.com/abhinavnepal-tech/to-do-list): plain JavaScript app.
+- [To-do list](https://to-do-list-iota-ashy.vercel.app/): plain JavaScript app.
+- [SEO agent experiment](https://github.com/abhinavnepal-tech/learning-llms-and-api): an LLM that picks between three SEO tools. Python, FastAPI.
 
 ## Experience
 - One Percent Digital, SEO intern, November 2026 to now: competitor analysis, content gap analysis, technical SEO
