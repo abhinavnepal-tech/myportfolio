@@ -10,7 +10,6 @@ Plain HTML, CSS and JavaScript. No build step.
 - `js/gap-tool.js` and `api/gap.py` the content gap finder. The comments at the top of `gap.py` explain the maths
 - `js/own-audit.js` and `api/audit.py` the page check
 - `api/_fetch.py` fetches websites safely for both, and limits how often one visitor can use them
-- `js/shop-demo.js` the small copy of the hardware store's admin
 - `js/page-audit.js` and `js/googlebot.js` the Googlebot view
 
 Run it locally: `python -m http.server 8000`, then open http://localhost:8000

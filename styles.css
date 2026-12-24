@@ -114,35 +114,9 @@ article { padding: clamp(64px, 9vw, 132px) var(--pad); }
 .how { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px clamp(24px, 4vw, 64px); margin-top: 34px; }
 .how b { font-weight: 700; }
 
-/* the hardware store: a small working copy */
-.store { background: var(--white); }
-.shop { display: grid; grid-template-columns: minmax(260px, 340px) minmax(0, 1fr); gap: 18px; margin-top: clamp(32px, 4vw, 56px); }
-.shop form { display: grid; gap: 13px; align-content: start; padding: 24px; border-radius: 24px; background: var(--shirt); }
-.shop-t { font-weight: 700; font-size: 26px; line-height: 1; }
-.shop label { font-weight: 600; font-size: 16px; }
-.shop input, .shop select { display: block; width: 100%; height: 50px; margin-top: 4px; padding: 4px 14px 0; border: 2px solid var(--hair); border-radius: 14px; background: #fff; font-weight: 400; font-size: 18px; }
-.shop .file { position: relative; display: flex; align-items: center; justify-content: center; min-height: 50px; padding-top: 4px; border: 2px dashed var(--hair); border-radius: 14px; cursor: pointer; overflow: hidden; }
-.shop .file input { position: absolute; inset: 0; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.shop .file:focus-within { outline: 3px solid var(--hot); outline-offset: 3px; }
-.shop form button { height: 54px; padding-top: 4px; border: 0; border-radius: 14px; background: var(--hot); font-weight: 650; font-size: 19px; }
-.shop form button:hover { background: #ff824c; }
-.err:empty { display: none; } .err { color: #a32100; font-weight: 550; line-height: 1.3; }
-.shelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; padding: 14px; border-radius: 24px; background: #0e0d0c; color: #f3f1ec; }
-.shelf li { position: relative; display: flex; flex-direction: column; min-height: 262px; padding: 18px; border-radius: 16px; background: #1d1b19; }
-.shelf .new { animation: land .7s cubic-bezier(.2, 1.5, .4, 1); }
-@keyframes land { from { transform: translateY(-60px) rotate(-5deg); opacity: 0; } }
-.shelf .meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 30px; font-size: 15px; color: #a6a29a; padding-right: 26px; }
-.shelf .badge { padding: 4px 10px 1px; border-radius: 7px; background: #46260f; color: #ffb070; font-weight: 600; }
-.shelf svg, .shelf img { width: 72px; height: 72px; margin: 14px 0 12px; border-radius: 14px; background: #37210f; padding: 17px; object-fit: cover; }
-.shelf img { width: 100%; height: 118px; padding: 0; }
-.shelf svg { fill: none; stroke: #ff8a35; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.shelf .cat { font-size: 15px; color: #ff9a50; }
-.shelf .name { font-weight: 650; font-size: 21px; line-height: 1.15; overflow-wrap: anywhere; }
-.shelf .price { margin-top: auto; padding-top: 12px; font-weight: 650; font-size: 20px; }
-.shelf button { position: absolute; top: 8px; right: 6px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: #a6a29a; font-size: 22px; line-height: 1; }
-.shelf button:hover { background: #37210f; color: #fff; }
-.shelf .none { min-height: 0; background: none; color: #a6a29a; }
-.shelf .slot { align-items: center; justify-content: center; border: 2px dashed #5b4a3c; background: none; color: #a6a29a; font-size: 19px; text-align: center; }
+/* the hardware store: client work, shown from the outside only */
+.store { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: center; background: var(--white); }
+.store img { display: block; width: 100%; height: auto; border-radius: 18px; }
 
 /* Winsome: the real pages scroll inside their frames as you scroll past */
 .skin { background: var(--skin); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: clamp(36px, 5vw, 84px); align-items: center; }
@@ -227,7 +201,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
   .hero-text { padding-bottom: 84px; }
 }
 @media (max-width: 860px) {
-  .intro, .skin, .small, .contact-in, .shop { grid-template-columns: minmax(0, 1fr); }
+  .intro, .store, .skin, .small, .contact-in { grid-template-columns: minmax(0, 1fr); }
   .ask.two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .ask.two button { grid-column: 1 / -1; }
   .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -249,9 +223,6 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
   .log .check { grid-column: 1; }
   .panel { margin-inline: -8px; }
   .tabs button { flex: 1; padding-inline: 10px; }
-  .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 8px; }
-  .shelf li { padding: 14px; }
-  .shelf .meta { flex-direction: column; align-items: start; gap: 4px; }
   .screens { padding-right: 4%; }
   .phone { width: 32%; }
   .cols { gap: 36px 20px; }

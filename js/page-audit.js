@@ -1,7 +1,7 @@
 // Reads the live page: its tags, headings, links and structured data.
 const visible = () => {
   const c = document.querySelector('main').cloneNode(true);
-  c.querySelectorAll('.out, .shelf, .alt, script').forEach((n) => n.remove());
+  c.querySelectorAll('.out, .alt, script').forEach((n) => n.remove());
   return c;
 };
 export function readPage() {

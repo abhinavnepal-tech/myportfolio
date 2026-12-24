@@ -1,13 +1,11 @@
 import { gapTool, tabs } from './gap-tool.js';
 import { ownAudit } from './own-audit.js';
-import { shopDemo } from './shop-demo.js';
 import { googlebotView } from './googlebot.js';
 
 const $ = (id) => document.getElementById(id);
 gapTool({ form: $('gap-form'), mine: $('gap-mine'), theirs: $('gap-theirs'), out: $('gap-out') });
 ownAudit({ form: $('own'), input: $('own-site'), log: $('log') });
 tabs(document.querySelector('.tabs'));
-shopDemo({ form: $('shop-form'), shelf: $('shelf') });
 
 // ---- the clay guy -------------------------------------------------------------
 const stage = $('stage'), stage2 = $('stage2'), button = $('break'), hint = $('hint');
