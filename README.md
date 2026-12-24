@@ -4,7 +4,9 @@ Plain HTML, CSS and JavaScript. No build step.
 
 - `index.html` all the content and the structured data
 - `styles.css` the design, `googlebot.css` the Googlebot view
-- `js/clay.js` the breakable 3D character (three.js draws, cannon-es does the physics)
+- `js/clay.js` the breakable 3D character (three.js draws, cannon-es does the physics).
+  It loads when a visitor first moves, touches or scrolls. Until then `img/hero-*.webp` shows.
+  If you change how he looks, those two pictures need replacing too
 - `js/agent-demo.js` replays the SEO agent on this page
 - `js/page-audit.js` and `js/googlebot.js` the live checks
 - `js/todo.js` the to-do app

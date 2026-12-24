@@ -24,32 +24,56 @@ function onState(state, script) {
     else hint.textContent = 'Or click him. Go on, he can take it.';
   }
 }
-import('./clay.js').then(({ createClay }) => {
-  clay = createClay({ onState });
+// The page opens with a still picture, so it is fast and light. The live 3D loads when the
+// visitor first moves, touches, types or scrolls, and only starts once he is on screen.
+const seen = new Map();
+let awake = false, started = false, breakFirst = false;
+
+function wake() {
+  if (awake) return;
+  awake = true;
+  WAKE.forEach((e) => removeEventListener(e, wake));
+  import('./clay.js').then(start, failed);
+}
+const WAKE = ['pointermove', 'pointerdown', 'touchstart', 'keydown', 'scroll'];
+WAKE.forEach((e) => addEventListener(e, wake, { passive: true }));
+
+let module = null;
+function start(m = module) {
+  module = m;
+  if (started || !module || bot || !(seen.get(stage) || seen.get(stage2))) return;
+  started = true;
+  try { clay = module.createClay({ onState }); } catch (err) { failed(err); return; }
   clay.canvas.setAttribute('role', 'img');
-  clay.canvas.setAttribute('aria-label', document.querySelector('.poster').alt);
-  const heroFloor = () => heroText.offsetTop - 18;
-  clay.mount(stage, 'hero', heroFloor);
-  clay.dropIn();
+  clay.canvas.setAttribute('aria-label', $('poster').alt);
+  place();
   clay.start();
   window.clay = clay;
-  // one canvas: it stands in the hero, then moves to the contact section when you get there
-  const seen = new Map();
-  const watch = new IntersectionObserver((list) => {
-    list.forEach((e) => seen.set(e.target, e.isIntersecting));
-    if (seen.get(stage)) clay.mount(stage, 'hero', heroFloor);
-    else if (seen.get(stage2)) clay.mount(stage2, 'contact');
-    clay.setVisible(!bot && (seen.get(stage) || seen.get(stage2)));
-  });
-  watch.observe(stage); watch.observe(stage2);
-}).catch((err) => {
-  console.warn('3D is not available here, showing the picture instead.', err);
-  document.documentElement.classList.add('no3d');
-  button.hidden = true; hint.hidden = true;
-});
-button.addEventListener('click', () => clay?.toggle());
+  if (breakFirst) setTimeout(clay.smash, 250); else clay.hello();
+}
+// one canvas: it stands in the hero, then moves to the contact section when you get there
+function place() {
+  if (!clay) { start(); return; }
+  if (seen.get(stage)) clay.mount(stage, 'hero', () => heroText.offsetTop - 18);
+  else if (seen.get(stage2)) clay.mount(stage2, 'contact');
+  document.querySelector('.hero').classList.add('live');
+  clay.setVisible(!bot && (seen.get(stage) || seen.get(stage2)));
+}
+const watch = new IntersectionObserver((list) => { list.forEach((e) => seen.set(e.target, e.isIntersecting)); place(); });
+watch.observe(stage); watch.observe(stage2);
 
-googlebotView({ onChange(on) { bot = on; clay?.setVisible(!on); if (on) todo.did('bot'); } });
+function failed(err) {
+  console.warn('3D is not available here, so the picture stays.', err);
+  button.hidden = true; hint.hidden = true;
+}
+function hit() {
+  if (clay) { clay.toggle(); return; }
+  breakFirst = true; button.textContent = 'Waking up'; wake();
+}
+button.addEventListener('click', hit);
+$('poster').addEventListener('click', hit);
+
+googlebotView({ onChange(on) { bot = on; place(); if (on) todo.did('bot'); } });
 
 // ---- experience bars, drawn to scale from July 2025 to today --------------------
 {
