@@ -106,7 +106,7 @@ googlebotView({ onChange(on) { bot = on; place(); } });
   let was = '';
   $('details').addEventListener('input', (e) => {
     const now = e.target.value;
-    if (now.length > was.length) clay?.type(now.slice(was.length - now.length)); else if (now.length < was.length) clay?.untype(was.length - now.length);
+    if (now.length > was.length) clay?.type(now.slice(was.length - now.length)); else if (now.length < was.length) clay?.untype(was.slice(now.length).replace(/\s/g, '').length);
     was = now;
   });
   for (const q of form.querySelectorAll('[type=radio]')) q.addEventListener('change', () => clay?.type(q.value.replace(/^(an?|my) /, '')));

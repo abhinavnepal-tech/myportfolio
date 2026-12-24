@@ -26,7 +26,7 @@ function draw(out, r, note) {
   const after = el('p', 'after');
   if (!note && r.gaps) after.append(askMe('Ask me to plan these', `I compared ${r.mine.host} with ${r.theirs.host}. I'd like to cover: ${r.topics.slice(0, 5).map((t) => t.topic).join(', ')}.`));
   const how = [r.mine, r.theirs].filter((s) => s.source !== 'sitemap').map((s) => `${s.host} has no sitemap I could read, so I used its ${s.source}`);
-  const cut = [r.mine, r.theirs].filter((s) => s.capped).map((s) => `only the first ${n(s.pages)} pages of ${s.host} were read`);
+  const cut = [r.mine, r.theirs].filter((s) => s.capped).map((s) => `Only the first ${n(s.pages)} pages of ${s.host} were read`);
   after.append(el('span', '', ['It compares page addresses, not full text, so check a gap before you write for it', ...how, ...cut].join('. ') + '.'));
   nodes.push(after);
   out.replaceChildren(...nodes);
