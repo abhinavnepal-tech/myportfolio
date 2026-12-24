@@ -91,7 +91,7 @@ def get_once(url, deadline):
         res = conn.getresponse()
         body = b""
         if res.status not in (301, 302, 303, 307, 308):
-            while len(body) < MAX_BYTES:
+            while len(body) < MAX_BYTES and not res.isclosed():     # closed = the last byte was read
                 left = deadline - time.monotonic()
                 if left <= 0:
                     raise Refused(f"{host} took too long to answer.")
@@ -104,7 +104,8 @@ def get_once(url, deadline):
         return res.status, {k.lower(): v for k, v in res.getheaders()}, body[:MAX_BYTES]
     except ssl.SSLError:
         raise Refused(f"{host} has a problem with its security certificate, so browsers will warn visitors. Fix that first.")
-    except (OSError, http.client.HTTPException, ValueError):
+    except (OSError, http.client.HTTPException, ValueError) as e:
+        print("fetch failed:", type(e).__name__, e)
         raise Refused(f"{host} didn't answer. It may be down.")
 
 
