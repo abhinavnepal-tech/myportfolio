@@ -9,7 +9,8 @@ Finds topics a competitor covers and you don't.
    is now a vector.
 4. For every competitor page, find your closest page by cosine similarity: 1 means the
    same direction, 0 means nothing in common. Low scores are gaps.
-5. Group the gaps by the words they share, biggest group first.
+5. Group the gaps by words they share. A word scores higher the more the competitor uses
+   it compared with you, so "Nepal" is not a gap for a site that is all about Nepal.
 """
 import concurrent.futures
 import math
@@ -33,7 +34,8 @@ have how i if in into is it its just like make me more most my new no not now of
 page pages part per post posts really should so some such than that the their them then there these they this to too top
 under until up use used using very via want was way we were what when where which while who why will with within without
 you your html php htm aspx index amp vs versus ultimate guide complete tips ways things everything need know every here
-www en us uk blog blogs article articles news resource resources learn category""".split())
+www en us uk blog blogs article articles news resource resources learn category lesson intro introduction overview faq faqs video videos
+webinar webinars archive archives download downloads list lists chapter example examples full free step steps year years day days""".split())
 BORING = re.compile(r"/(tag|tags|author|authors|page|feed|cart|checkout|login|signin|signup|register|account|wp-content|wp-json|search|privacy[\w-]*|terms[\w-]*|cookie[\w-]*|legal|contact[\w-]*|about[\w-]*|careers?|jobs?|sitemap[\w-]*|thank-you[\w-]*|unsubscribe|press|status)(/|$)", re.I)
 LOCALE = re.compile(r"^/(?!en(?:[-_/]|$))[a-z]{2}(?:[-_][a-z]{2,4})?(?:/|$)", re.I)
 
@@ -102,6 +104,12 @@ def site_pages(host):
             pages.setdefault(path.lower(), f"{root}{u.path}")
         if len(pages) >= MAX_PAGES:
             break
+    if len(pages) < 4:       # a one-page site: its headings say what it covers
+        source = "homepage headings"
+        for i, h in enumerate(re.findall(r"(?is)<h[1-4][^>]*>(.*?)</h[1-4]>", html)):
+            text = re.sub(r"[^\w]+", "-", re.sub(r"<[^>]+>|&\w+;", " ", h)).strip("-").lower()
+            if text:
+                pages.setdefault("/" + text[:120], url)
     return {"host": home.hostname, "pages": pages, "source": source}
 
 
@@ -117,10 +125,14 @@ def stem(w):
 
 
 def words(path, skip):
-    """The words in the last part of the address, then those in the folder above it."""
-    last = [p for p in path.split("/") if p][-2:][::-1]
-    raw = [w for w in re.split(r"[^\w]+|_", " ".join(last).lower()) if len(w) > 1 and not w.isdigit() and not re.search(r"\d{3,}|^[0-9a-f]{8,}$", w)]
-    return [(stem(w), w) for w in raw if w not in STOP and stem(w) not in skip]
+    """The words in the last part of the address. If those say little, the folder above helps."""
+    out = []
+    for part in [p for p in path.split("/") if p][-2:][::-1]:
+        raw = [w for w in re.split(r"[^\w]+|_", part.lower()) if len(w) > 1 and not w.isdigit() and not re.search(r"\d{3,}|^[0-9a-f]{8,}$", w)]
+        out += [(stem(w), w) for w in raw if w not in STOP and stem(w) not in skip]
+        if len(out) >= 2:
+            break
+    return out
 
 
 def label(path):
@@ -175,20 +187,24 @@ def compare(mine, theirs):
         else:
             gaps.append((path, url, terms))
 
-    # group by the pair of words, then the single word, that the most gap pages share
-    groups, left = [], list(gaps)
+    # group by the word, or pair of words, that sets the competitor's gap pages apart from my site
+    def keys(terms):
+        return {(t,) for t in terms} | {(terms[i], terms[i + 1]) for i in range(len(terms) - 1)}
+
+    use_a, use_b = (Counter(k for _, _, ts in d for k in keys(ts)) for d in (a, b))
+
+    def lift(k):
+        return min(4, math.log2(((use_b[k] + 0.5) / (len(b) + 1)) / ((use_a[k] + 0.5) / (len(a) + 1))))
+
+    groups, left, most = [], list(gaps), max(4, len(gaps) * 0.2)
     while left and len(groups) < 8:
-        count = Counter()
-        for _, _, terms in left:
-            for t in terms:
-                count[(t,)] += 1
-            for x in range(len(terms) - 1):
-                count[(terms[x], terms[x + 1])] += 1.7
-        best, n = max(count.items(), key=lambda kv: (kv[1], sum(idf[t] for t in kv[0]), kv[0]))
-        if n < 2:
+        count = Counter(k for _, _, ts in left for k in keys(ts))
+        score = {k: n * lift(k) * (1.8 if len(k) == 2 else 1) for k, n in count.items() if 2 <= n <= most and lift(k) > 1}
+        if not score:
             break
-        inside = [g for g in left if (best[0] in g[2] if len(best) == 1 else any(g[2][i:i + 2] == list(best) for i in range(len(g[2]))))]
-        left = [g for g in left if g not in inside]
+        best = max(score, key=lambda k: (score[k], k))
+        inside = [g for g in left if best in keys(g[2])]
+        left = [g for g in left if best not in keys(g[2])]
         title = " ".join(name[t].most_common(1)[0][0] for t in best)
         groups.append({"topic": title[:1].upper() + title[1:], "count": len(inside), "pages": [{"title": label(p), "url": u} for p, u, _ in inside[:3]]})
     for p, u, terms in sorted(left, key=lambda g: -len(g[2])):      # fill up with single pages
