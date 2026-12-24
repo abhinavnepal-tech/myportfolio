@@ -1,4 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "functions": { "api/audit.py": { "maxDuration": 60, "excludeFiles": "{img,js}/**" } }
+  "functions": {
+    "api/audit.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{img,js}/**"
+    },
+    "api/gap.py": {
+      "maxDuration": 60,
+      "excludeFiles": "{img,js}/**"
+    }
+  }
 }
