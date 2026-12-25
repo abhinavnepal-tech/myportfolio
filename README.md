@@ -10,6 +10,8 @@ Plain HTML, CSS and JavaScript. No build step.
 - `js/clay.js` the breakable 3D character (three.js draws, cannon-es does the physics).
   It loads when a visitor first moves, touches or scrolls. Until then `img/hero-*.webp` shows.
   If you change how he looks, those two pictures need replacing too
+- `js/cta.js` shows the "Message me" button, except where the page already has a contact button.
+  The WhatsApp messages it starts are links in each HTML page
 - `js/own-audit.js` and `api/audit.py` the page check
 - `api/_fetch.py` fetches websites safely for it, and limits how often one visitor can use it
 - `js/page-audit.js` and `js/googlebot.js` the Googlebot view

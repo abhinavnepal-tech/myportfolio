@@ -14,7 +14,7 @@ export async function post(url, body) {
 
 // a link that opens the contact form with the message already written
 export function askMe(text, message) {
-  const a = el('a', '', text); a.href = '#contact';
+  const a = el('a', 'btn hot', text); a.href = '#contact';
   a.addEventListener('click', () => {
     document.getElementById('w3').checked = true;
     const box = document.getElementById('details');

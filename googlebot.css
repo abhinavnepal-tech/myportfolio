@@ -3,7 +3,7 @@
 * { box-sizing: border-box; min-width: 0; }
 body { margin: 0 auto; max-width: 860px; padding: 24px 18px 110px; background: #fff; color: #1b1b1b; font: 16px/1.55 Georgia, "Times New Roman", serif; overflow-wrap: anywhere; }
 a { color: #1a0dab; }
-.stage, .stage2, .poster, .ask, .out, .peek, .acts button, .hint { display: none; }
+.stage, .stage2, .poster, .ask, .out, .peek, .acts button, .hint, .ask-me { display: none; }
 main h1, main h2, main h3, main h4 { line-height: 1.2; margin: 1.5em 0 .4em; }
 main h1::before, main h2::before, main h3::before, main h4::before, main p::before, main a::before, .alt::before { font: 600 13px/1.4 ui-monospace, Menlo, Consolas, monospace; color: #8a2be2; margin-right: .5em; }
 main h1::before { content: "<h1>"; } main h2::before { content: "<h2>"; } main h3::before { content: "<h3>"; } main h4::before { content: "<h4>"; }
