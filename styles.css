@@ -27,6 +27,8 @@ p { text-wrap: pretty; }
 .btn:active { transform: scale(.96); }
 .hot { background: var(--hot); color: var(--ink); }
 .hot:hover { background: #ff8550; }
+.blue { background: var(--blue); color: var(--white); }
+.blue:hover { background: #1626d6; }
 .line { border-color: currentColor; }
 .line:hover { background: var(--white); color: var(--blue); }
 
@@ -36,7 +38,7 @@ p { text-wrap: pretty; }
 .top a { text-decoration: none; padding: 10px 0; }
 .top a:hover { text-decoration: underline; }
 .top nav { display: flex; align-items: center; gap: clamp(18px, 2.6vw, 38px); }
-.me { font-weight: 700; }
+.me { font-weight: 700; white-space: nowrap; }
 .top .pill { display: inline-flex; align-items: center; min-height: 44px; margin: -6px 0; padding: 0 20px; border: 0; border-radius: 99px; background: var(--blue); color: var(--white); font-weight: 600; transition: background-color .18s, color .18s; }
 .top .pill:hover { text-decoration: none; background: #1626d6; }
 .on-blue .pill { background: var(--white); color: var(--blue); }
@@ -49,6 +51,8 @@ p { text-wrap: pretty; }
 .hero picture { display: contents; }
 .poster { grid-area: 1 / 1; align-self: end; width: 100%; max-height: 86%; margin-bottom: 18px; object-fit: contain; object-position: bottom; transition: opacity .25s, visibility .25s; cursor: pointer; }
 @media (min-aspect-ratio: 19/20) { .poster { max-height: 81%; } }
+@media (max-width: 620px) { .poster { max-height: min(86%, 100% - 84px); } }
+@media (max-width: 620px) and (max-height: 700px) { .hero h1 { font-size: 26px; } }
 .live .poster { opacity: 0; visibility: hidden; }
 .stage { opacity: 0; transition: opacity .2s; pointer-events: none; }
 .live .stage { opacity: 1; pointer-events: auto; }
@@ -56,6 +60,8 @@ p { text-wrap: pretty; }
 .hero-text a, .hero-text button { pointer-events: auto; }
 h1 { font-size: clamp(32px, 3.9vw, 58px); line-height: 1.02; text-wrap: pretty; }
 .acts { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 12px; }
+.hire { font-size: 17px; font-weight: 600; }
+.hire a { display: inline-block; padding: 4px 0; }
 .hint { font-size: 16px; color: #e4e7ff; min-height: 1.5em; }
 .hint button { padding: 4px 0; border: 0; background: none; color: var(--white); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 .hint button:hover { text-decoration-thickness: 2px; }
@@ -134,6 +140,7 @@ h1 { font-size: clamp(32px, 3.9vw, 58px); line-height: 1.02; text-wrap: pretty; 
 .about { padding: var(--air) var(--pad); }
 .about-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px var(--gap); margin-top: clamp(28px, 3.4vw, 48px); }
 .learn { font-size: clamp(21px, 2.1vw, 30px); line-height: 1.36; letter-spacing: -.012em; max-width: 20em; }
+.get { margin-top: 28px; }
 .about h3 { font-size: 21px; font-stretch: 100%; letter-spacing: -.01em; margin-bottom: 14px; }
 .jobs { margin-bottom: 52px; }
 .jobs li, .kit { display: grid; grid-template-columns: 10.5em minmax(0, 1fr); gap: 2px 20px; }
@@ -226,7 +233,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
   body { font-size: 17px; }
   .top { padding-block: 8px; font-size: 16px; }
   .top nav { gap: 16px; }
-  .on-blue nav a:nth-child(3) { display: none; }
+  .on-blue nav a:nth-child(-n+3) { display: none; }
+  .hero-side { position: relative; } .hire { margin-top: 10px; }
   h1 { font-size: 30px; }
   .hero-text { padding-bottom: 26px; }
   .hero-side > p:first-child { font-size: 16px; line-height: 1.45; }
@@ -235,7 +243,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
   .cta, .seo-in, .inside { padding-inline: 20px; }
   .cta .acts { flex-direction: column; } .cta .acts .btn { flex: none; }
   .ask-me { min-height: 54px; padding: 0 22px 0 18px; font-size: 17px; }
-  .hint { margin-top: 8px; } .hint span { display: none; }
+  .hint { position: absolute; right: 0; bottom: 0; } .hint span { display: none; }
   .ask { grid-template-columns: minmax(0, 1fr); }
   .ask button { height: 60px; }
   .jobs li, .kit { grid-template-columns: minmax(0, 1fr); }

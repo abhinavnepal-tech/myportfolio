@@ -281,7 +281,8 @@ export function createClay({ onState = () => {} } = {}) {
     if (floorLine) frame.floorAt = clamp(floorLine() / h, 0.35, 1);
     const tan = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), aspect = w / h;
     const byWidth = frame.w / 2 / (tan * aspect);
-    const byHeight = frame.top / (frame.floorAt * 0.9) / 2 / tan;       // keep hair below the top edge
+    const above = Math.max(frame.floorAt * 0.1, view === 'hero' && w < 621 ? 55 / h : 0);   // stay below the top edge, and the menu on phones
+    const byHeight = frame.top / (frame.floorAt - above) / 2 / tan;
     const dist = Math.max(byWidth, byHeight);
     camera.aspect = aspect;
     const lift = view === 'contact' ? 2.9 : 2.6;

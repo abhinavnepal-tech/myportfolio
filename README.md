@@ -15,6 +15,7 @@ Plain HTML, CSS and JavaScript. No build step.
 - `js/own-audit.js` and `api/audit.py` the page check
 - `api/_fetch.py` fetches websites safely for it, and limits how often one visitor can use it
 - `js/page-audit.js` and `js/googlebot.js` the Googlebot view
+- `Abhinav-Nepal-Resume.pdf` the résumé. The old address, `/hey.pdf`, sends people to it
 - `fonts/` the typeface, stored here so the page doesn't wait for another server
 
 Run it locally: `python -m http.server 8000`, then open http://localhost:8000

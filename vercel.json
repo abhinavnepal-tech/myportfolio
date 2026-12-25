@@ -5,5 +5,12 @@
       "maxDuration": 60,
       "excludeFiles": "{img,js,fonts,work}/**"
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/hey.pdf",
+      "destination": "/Abhinav-Nepal-Resume.pdf",
+      "permanent": true
+    }
+  ]
 }
