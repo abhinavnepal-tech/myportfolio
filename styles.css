@@ -56,7 +56,7 @@ p { text-wrap: pretty; }
 .hero-text a, .hero-text button { pointer-events: auto; }
 h1 { font-size: clamp(32px, 3.9vw, 58px); line-height: 1.02; text-wrap: pretty; }
 .acts { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 12px; }
-.hint { font-size: 16px; color: var(--sky); min-height: 1.5em; }
+.hint { font-size: 16px; color: #e4e7ff; min-height: 1.5em; }
 .hint button { padding: 4px 0; border: 0; background: none; color: var(--white); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 .hint button:hover { text-decoration-thickness: 2px; }
 
@@ -163,7 +163,7 @@ textarea::placeholder { color: #ccd2ff; opacity: 1; }
 .links { display: flex; flex-wrap: wrap; gap: 2px 26px; margin-top: 28px; font-weight: 500; }
 .links a { display: inline-block; padding: 10px 0; }
 .stage2 { position: relative; height: min(640px, 74vh); margin-right: calc(var(--pad) * -1); }
-.stage2 p { position: absolute; z-index: 1; top: 0; left: 0; right: 0; text-align: center; color: var(--sky); pointer-events: none; }
+.stage2 p { position: absolute; z-index: 1; top: 0; left: 0; right: 0; text-align: center; color: #e4e7ff; pointer-events: none; }
 .flat .stage2 { display: none; }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding: 26px var(--pad); background: var(--ink); color: #d9d2cd; font-size: 16px; }
 
