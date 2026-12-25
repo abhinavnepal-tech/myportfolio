@@ -218,6 +218,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
 .store.set { view-transition-name: set-store; }
 .winsome.set { view-transition-name: set-winsome; }
 
+@media (min-width: 861px) and (max-width: 1240px) { .hero-text { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); } .hero-side .btn { padding-inline: 20px; } }
 @media (max-width: 1080px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 860px) {
   .about-job, .cta, .lead-in, .found, .about-in, .contact-in, .part, .part.flip, .next { grid-template-columns: minmax(0, 1fr); }
