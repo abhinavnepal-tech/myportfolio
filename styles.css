@@ -60,8 +60,6 @@ p { text-wrap: pretty; }
 .hero-text a, .hero-text button { pointer-events: auto; }
 h1 { font-size: clamp(32px, 3.9vw, 58px); line-height: 1.02; text-wrap: pretty; }
 .acts { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 12px; }
-.hire { font-size: 17px; font-weight: 600; }
-.hire a { display: inline-block; padding: 4px 0; }
 .hint { font-size: 16px; color: #e4e7ff; min-height: 1.5em; }
 .hint button { padding: 4px 0; border: 0; background: none; color: var(--white); font-weight: 600; text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
 .hint button:hover { text-decoration-thickness: 2px; }
@@ -235,7 +233,6 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
   .top { padding-block: 8px; font-size: 16px; }
   .top nav { gap: 16px; }
   .on-blue nav a:nth-child(-n+3) { display: none; }
-  .hero-side { position: relative; } .hire { margin-top: 10px; }
   h1 { font-size: 30px; }
   .hero-text { padding-bottom: 26px; }
   .hero-side > p:first-child { font-size: 16px; line-height: 1.45; }
@@ -244,7 +241,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4p
   .cta, .seo-in, .inside { padding-inline: 20px; }
   .cta .acts { flex-direction: column; } .cta .acts .btn { flex: none; }
   .ask-me { min-height: 54px; padding: 0 22px 0 18px; font-size: 17px; }
-  .hint { position: absolute; right: 0; bottom: 0; } .hint span { display: none; }
+  .hint { margin-top: 8px; } .hint span { display: none; }
   .ask { grid-template-columns: minmax(0, 1fr); }
   .ask button { height: 60px; }
   .jobs li, .kit { grid-template-columns: minmax(0, 1fr); }
